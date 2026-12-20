@@ -59,46 +59,49 @@ export default function CrisisScreen() {
   if (!crisis) return <div className="screen"><p className="text-muted">Loading crisis…</p></div>;
 
   return (
-    <div className="screen">
-      <PhaseHeader room={room} />
-      <MeterBars stability={room.stability} discord={room.discord} />
+    <div className="screen screen--with-chat">
+      <div className="screen-main">
+        <PhaseHeader room={room} />
+        <MeterBars stability={room.stability} discord={room.discord} />
 
-      <div className="crisis-card" style={{ marginBottom: 16 }}>
-        <div className="crisis-name">{crisis.name}</div>
-        <div className="crisis-narrative">{crisis.narrative}</div>
-        <div className="policy-row">
-          <PolicyCard policy={crisis.policyA} label="A" n={n} />
-          <PolicyCard policy={crisis.policyB} label="B" n={n} />
-        </div>
-      </div>
-
-      {isDebate && (
-        <div className="card flex-col" style={{ marginBottom: 16 }}>
-          <h3 style={{ fontSize: "1rem" }}>Your pledge (optional)</h3>
-          <p className="text-muted" style={{ fontSize: 13 }}>
-            Signal your intended influence action. Others can see your promise.
-          </p>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            {["NONE", "SUPPORT", "SURGE", "RESERVE", "UNDERMINE"].map((p) => (
-              <button
-                key={p}
-                className="btn btn-sm"
-                style={{
-                  borderColor: myPromise === p ? "var(--gold)" : "var(--border)",
-                  background: myPromise === p ? "var(--gold-faint)" : "var(--surface-raised)",
-                  color: p === "UNDERMINE" ? "var(--agent)" : myPromise === p ? "var(--gold)" : "var(--text-muted)",
-                }}
-                onClick={() => savePromise(p)}
-              >
-                {p === "NONE" ? "No pledge" : p}
-              </button>
-            ))}
+        <div className="crisis-card" style={{ marginBottom: 16 }}>
+          <div className="crisis-name">{crisis.name}</div>
+          <div className="crisis-narrative">{crisis.narrative}</div>
+          <div className="policy-row">
+            <PolicyCard policy={crisis.policyA} label="A" n={n} />
+            <PolicyCard policy={crisis.policyB} label="B" n={n} />
           </div>
         </div>
-      )}
 
-      <EvidenceBoard />
-      <PlayerRoster players={room.players} myId={myId} />
+        {isDebate && (
+          <div className="card flex-col" style={{ marginBottom: 16 }}>
+            <h3 style={{ fontSize: "1rem" }}>Your pledge (optional)</h3>
+            <p className="text-muted" style={{ fontSize: 13 }}>
+              Signal your intended influence action. Others can see your promise.
+            </p>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {["NONE", "SUPPORT", "SURGE", "RESERVE", "UNDERMINE"].map((p) => (
+                <button
+                  key={p}
+                  className="btn btn-sm"
+                  style={{
+                    borderColor: myPromise === p ? "var(--gold)" : "var(--border)",
+                    background: myPromise === p ? "var(--gold-faint)" : "var(--surface-raised)",
+                    color: p === "UNDERMINE" ? "var(--agent)" : myPromise === p ? "var(--gold)" : "var(--text-muted)",
+                  }}
+                  onClick={() => savePromise(p)}
+                >
+                  {p === "NONE" ? "No pledge" : p}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <EvidenceBoard />
+        <PlayerRoster players={room.players} myId={myId} />
+        <div className="chat-spacer" />
+      </div>
       <ChatDrawer defaultOpen={isDebate} />
     </div>
   );

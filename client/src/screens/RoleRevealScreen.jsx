@@ -1,15 +1,19 @@
 import React from "react";
 import { useGame } from "../GameContext";
 import { useCountdown } from "../useCountdown";
+import { ROLES } from "../roles";
 
 export default function RoleRevealScreen() {
   const { room, me, emit } = useGame();
   const remaining = useCountdown(room?.deadlineAt ?? null);
 
   const faction = room?.myFaction;
+  const roleId = room?.myRoleId;
   const tokens = room?.myTokens ?? 4;
   const teammates = room?.agentTeammates ?? [];
   const isAgent = faction === "AGENT";
+  const role = ROLES[roleId] ?? (isAgent ? ROLES.VEILED_AGENT : ROLES.COUNCIL_MEMBER);
+  const isSpecial = role.ability != null;
 
   function ready() { emit("player_ready"); }
 
@@ -19,31 +23,32 @@ export default function RoleRevealScreen() {
         <h2 style={{ textAlign: "center" }}>Your Role</h2>
 
         <div className={`role-card role-card--${faction?.toLowerCase() ?? "guardian"}`}>
+          {isSpecial && (
+            <div className="role-special-badge">
+              {role.icon} Special Role
+            </div>
+          )}
           <div className={`role-faction role-faction--${faction?.toLowerCase() ?? "guardian"}`}>
-            {faction === "GUARDIAN" ? "⚔️ Guardian" : "🕵️ Veiled Agent"}
+            {role.icon} {role.name}
           </div>
 
-          {faction === "GUARDIAN" && (
-            <p className="role-desc">
-              You serve Aurelia. Work with the council to push Stability to 8.
-              You do not know who the Agents are — trust carefully.
-            </p>
-          )}
+          <p className="role-desc">{role.description}</p>
 
-          {faction === "AGENT" && (
-            <p className="role-desc">
-              You serve disorder. Keep Stability below 8, or push Discord to 5.
-              Undermine policies in secret. Appear cooperative.
-            </p>
+          {isSpecial && (
+            <div className="role-ability-card">
+              <div className="role-ability-label">{role.abilityLabel}</div>
+              <div className="role-ability-desc">{role.abilityDesc}</div>
+            </div>
           )}
 
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
             <span style={{ fontSize: 13, color: "var(--text-muted)" }}>Starting tokens:</span>
             <div style={{ display: "flex", gap: 4 }}>
-              {Array.from({ length: 4 }).map((_, i) => (
+              {Array.from({ length: Math.max(4, tokens) }).map((_, i) => (
                 <div key={i} className={`token-pip${i < tokens ? "" : " empty"}`} />
               ))}
             </div>
+            {tokens > 4 && <span style={{ fontSize: 12, color: "var(--gold)", fontWeight: 600 }}>+{tokens - 4} bonus</span>}
           </div>
 
           {isAgent && teammates.length > 0 && (
@@ -75,7 +80,8 @@ export default function RoleRevealScreen() {
         <div className="card" style={{ maxWidth: 360 }}>
           <p style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.6 }}>
             <strong style={{ color: "var(--gold-dim)" }}>Actions:</strong>{" "}
-            SUPPORT (1 token, +1 effort) · SURGE (2 tokens, +2 effort) · RESERVE (free) · UNDERMINE (1 token, +1 disruption)
+            SUPPORT (1 token, +1 effort) · SURGE (2 tokens, +2 effort) · RESERVE (free){" "}
+            · UNDERMINE ({role.undermineCost === 0 ? "0 tokens (Shadow Network)" : "1 token"}, +1 disruption)
           </p>
         </div>
       </div>

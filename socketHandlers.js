@@ -156,7 +156,7 @@ function endGame(io, room, winner) {
   room.phase = PHASES.ENDED;
   room.gameWinner = winner;
   room.deadlineAt = null;
-  room.finalRoles = room.players.map((p) => ({ id: p.id, name: p.name, faction: p.faction, emoji: p.emoji }));
+  room.finalRoles = room.players.map((p) => ({ id: p.id, name: p.name, faction: p.faction, roleId: p.roleId, emoji: p.emoji }));
   broadcastRoomUpdate(io, room);
 }
 
@@ -228,6 +228,17 @@ module.exports = function registerHandlers(io) {
       const me = room.players.find((p) => p.id === socket.id);
       if (!me || room.phase !== PHASES.LOBBY) return;
       me.isReady = !me.isReady;
+      broadcastRoomUpdate(io, room);
+    });
+
+    socket.on("set_preset", ({ preset } = {}) => {
+      const room = getRoom(socket.data.roomCode);
+      if (!room) return;
+      const me = room.players.find((p) => p.id === socket.id);
+      if (!me?.isHost || room.phase !== PHASES.LOBBY) return;
+      const valid = ["FIRST_COUNCIL", "SECRETS_OF_THE_ARCHIVE"];
+      if (!valid.includes(preset)) return;
+      room.preset = preset;
       broadcastRoomUpdate(io, room);
     });
 
@@ -304,8 +315,7 @@ module.exports = function registerHandlers(io) {
       const me = room.players.find((p) => p.id === socket.id);
       if (!me || room.phase !== PHASES.INFLUENCE || me.actionLocked) return;
       if (![ACTIONS.SUPPORT, ACTIONS.SURGE, ACTIONS.RESERVE, ACTIONS.UNDERMINE].includes(action)) return;
-      // token check
-      const cost = { SUPPORT: 1, SURGE: 2, RESERVE: 0, UNDERMINE: 1 }[action];
+      const cost = { SUPPORT: 1, SURGE: 2, RESERVE: 0, UNDERMINE: me.undermineCost ?? 1 }[action];
       if (me.tokens < cost) return socket.emit("error", { message: "Not enough tokens" });
       me.action = action;
       broadcastRoomUpdate(io, room);
@@ -317,7 +327,7 @@ module.exports = function registerHandlers(io) {
       const me = room.players.find((p) => p.id === socket.id);
       if (!me || room.phase !== PHASES.INFLUENCE || me.actionLocked) return;
       if (!me.action) me.action = ACTIONS.RESERVE;
-      const cost = { SUPPORT: 1, SURGE: 2, RESERVE: 0, UNDERMINE: 1 }[me.action];
+      const cost = { SUPPORT: 1, SURGE: 2, RESERVE: 0, UNDERMINE: me.undermineCost ?? 1 }[me.action];
       me.tokens = Math.max(0, me.tokens - cost);
       me.actionLocked = true;
       broadcastRoomUpdate(io, room);
@@ -407,7 +417,8 @@ module.exports = function registerHandlers(io) {
       room.deadlineAt = null;
       room.chat = [];
       room.players.forEach((p) => {
-        p.faction = null; p.tokens = 4; p.isReady = false; p.promise = "NONE";
+        p.faction = null; p.roleId = null; p.undermineCost = 1;
+        p.tokens = 4; p.isReady = false; p.promise = "NONE";
         p.vote = null; p.voteLocked = false;
         p.action = null; p.actionLocked = false;
         p.accusation = null; p.accusationLocked = false;

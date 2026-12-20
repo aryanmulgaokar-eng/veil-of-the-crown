@@ -5,6 +5,7 @@ const {
   STARTING_STABILITY, STARTING_DISCORD, STARTING_TOKENS,
 } = require("./constants");
 const { CRISES } = require("./crises");
+const { ROLES, PRESETS } = require("./roles");
 
 const rooms = new Map();
 
@@ -25,6 +26,8 @@ function makePlayer(name, emoji, socketId) {
     isReady: false,
     joinedAt: Date.now(),
     faction: null,
+    roleId: null,
+    undermineCost: 1,
     tokens: STARTING_TOKENS,
     promise: "NONE",
     vote: null,
@@ -54,6 +57,7 @@ function createRoom(hostName, hostEmoji, hostSocketId) {
     phaseTimer: null,
     maxPlayers: 10,
     minPlayers: 5,
+    preset: "FIRST_COUNCIL",
     stability: STARTING_STABILITY,
     discord: STARTING_DISCORD,
     chapterIndex: 0,
@@ -126,6 +130,33 @@ function assignFactions(room) {
 
   room.players.forEach((p, i) => {
     p.faction = factionList[i] ?? FACTIONS.GUARDIAN;
+    // default base role
+    p.roleId = p.faction === FACTIONS.GUARDIAN ? "COUNCIL_MEMBER" : "VEILED_AGENT";
+    p.undermineCost = 1;
+  });
+
+  // Apply special roles for SECRETS_OF_THE_ARCHIVE preset
+  const preset = PRESETS[room.preset] ?? PRESETS.FIRST_COUNCIL;
+  if (preset.specialRoles.includes("ARCHIVIST")) {
+    const guardians = room.players.filter((p) => p.faction === FACTIONS.GUARDIAN);
+    if (guardians.length > 0) {
+      const archivist = guardians[Math.floor(Math.random() * guardians.length)];
+      archivist.roleId = "ARCHIVIST";
+    }
+  }
+  if (preset.specialRoles.includes("WHISPERER")) {
+    const agents = room.players.filter((p) => p.faction === FACTIONS.AGENT);
+    if (agents.length > 0) {
+      const whisperer = agents[Math.floor(Math.random() * agents.length)];
+      whisperer.roleId = "WHISPERER";
+      whisperer.undermineCost = 0;
+    }
+  }
+
+  // Apply role-based starting tokens
+  room.players.forEach((p) => {
+    const role = ROLES[p.roleId];
+    if (role) p.tokens = role.startingTokens;
   });
 }
 

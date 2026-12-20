@@ -6,7 +6,7 @@ import PlayerRoster from "../components/PlayerRoster";
 import ChatDrawer from "../components/ChatDrawer";
 import EvidenceBoard from "../components/EvidenceBoard";
 
-const ACTIONS = [
+const BASE_ACTIONS = [
   { id: "SUPPORT", name: "Support", cost: 1, effect: "+1 Effort", desc: "Add momentum to the winning policy", cls: "support" },
   { id: "SURGE", name: "Surge", cost: 2, effect: "+2 Effort", desc: "A powerful push — spend 2 tokens", cls: "surge" },
   { id: "RESERVE", name: "Reserve", cost: 0, effect: "Save tokens", desc: "Hold your influence for later chapters", cls: "reserve" },
@@ -18,6 +18,10 @@ export default function InfluenceScreen() {
   const tokens = room?.myTokens ?? 0;
   const myAction = room?.myAction;
   const locked = me?.actionLocked ?? false;
+  const undermineCost = room?.myUndermineCost ?? 1;
+  const ACTIONS = BASE_ACTIONS.map((a) =>
+    a.id === "UNDERMINE" ? { ...a, cost: undermineCost, effect: "+1 Disruption" + (undermineCost === 0 ? " (Shadow Network)" : "") } : a
+  );
   const lockedCount = room?.players?.filter((p) => p.actionLocked).length ?? 0;
   const totalCount = room?.players?.filter((p) => p.connected).length ?? 0;
   const winningPolicy = room?.winningPolicy;
@@ -33,7 +37,8 @@ export default function InfluenceScreen() {
   }
 
   return (
-    <div className="screen">
+    <div className="screen screen--with-chat">
+      <div className="screen-main">
       <PhaseHeader room={room} />
       <MeterBars stability={room.stability} discord={room.discord} />
 
@@ -88,6 +93,8 @@ export default function InfluenceScreen() {
 
       <EvidenceBoard />
       <PlayerRoster players={room.players} myId={myId} showLock lockField="actionLocked" />
+      <div className="chat-spacer" />
+      </div>
       <ChatDrawer />
     </div>
   );

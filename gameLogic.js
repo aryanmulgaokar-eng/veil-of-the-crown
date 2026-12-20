@@ -207,6 +207,7 @@ function sanitizeRoomForPlayer(room, playerId) {
     chapterIndex: room.chapterIndex,
     maxPlayers: room.maxPlayers ?? 10,
     minPlayers: room.minPlayers ?? 5,
+    preset: room.preset ?? "FIRST_COUNCIL",
     stability: room.stability,
     discord: room.discord,
     deadlineAt: room.deadlineAt,
@@ -224,6 +225,8 @@ function sanitizeRoomForPlayer(room, playerId) {
     chat: room.chat.slice(-80),
     // per-player private data
     myFaction: me?.faction ?? null,
+    myRoleId: me?.roleId ?? null,
+    myUndermineCost: me?.undermineCost ?? 1,
     myTokens: me?.tokens ?? 0,
     myVote: me?.vote ?? null,
     myAction: me?.action ?? null,

@@ -1,6 +1,7 @@
 import React from "react";
 import { useGame } from "../GameContext";
 import MeterBars from "../components/MeterBars";
+import { ROLES } from "../roles";
 
 export default function GameOverScreen() {
   const { room, me, emit } = useGame();
@@ -62,15 +63,18 @@ export default function GameOverScreen() {
         <>
           <div className="section-title">True Allegiances</div>
           <div className="role-reveal-list" style={{ marginBottom: 16 }}>
-            {finalRoles.map((r) => (
-              <div key={r.id} className={`role-item role-item--${r.faction?.toLowerCase()}`}>
-                <span style={{ fontSize: 18 }}>{r.emoji}</span>
-                <span className="role-item-name">{r.name}</span>
-                <span className={`role-item-faction role-item-faction--${r.faction?.toLowerCase()}`}>
-                  {r.faction === "GUARDIAN" ? "⚔️ Guardian" : "🕵️ Veiled Agent"}
-                </span>
-              </div>
-            ))}
+            {finalRoles.map((r) => {
+              const role = ROLES[r.roleId] ?? (r.faction === "GUARDIAN" ? ROLES.COUNCIL_MEMBER : ROLES.VEILED_AGENT);
+              return (
+                <div key={r.id} className={`role-item role-item--${r.faction?.toLowerCase()}`}>
+                  <span style={{ fontSize: 18 }}>{r.emoji}</span>
+                  <span className="role-item-name">{r.name}</span>
+                  <span className={`role-item-faction role-item-faction--${r.faction?.toLowerCase()}`}>
+                    {role.icon} {role.name}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </>
       )}

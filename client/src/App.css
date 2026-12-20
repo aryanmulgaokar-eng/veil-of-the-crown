@@ -1140,3 +1140,138 @@ input, textarea, select {
   font-size: 11px;
   color: var(--text-muted);
 }
+
+/* ── Home: social + merch footer ─────────────────────────── */
+.home-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  width: 100%;
+}
+
+.home-social {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  min-height: 44px;
+}
+.social-link:hover { color: var(--text); background: var(--surface-raised); }
+.social-link--discord:hover { border-color: #5865f2; color: #5865f2; }
+.social-link--x:hover { border-color: var(--text); color: var(--text); }
+.social-link--instagram:hover { border-color: #e1306c; color: #e1306c; }
+
+.merch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--gold-faint), var(--surface));
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Crimson Text', serif;
+  letter-spacing: 0.03em;
+  transition: opacity 0.15s, border-color 0.15s;
+  min-height: 44px;
+}
+.merch-btn:hover { opacity: 0.85; border-color: var(--gold); }
+
+.home-footer-copy {
+  font-size: 12px;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+/* home crown SVG container */
+.home-crown { display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+
+/* ── Role engine styles ───────────────────────────────────── */
+.role-special-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-dim);
+  border-radius: 20px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+
+.role-ability-card {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+.role-ability-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.role-ability-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Preset selector ─────────────────────────────────────── */
+.preset-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.preset-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.preset-btn {
+  font-family: 'Crimson Text', serif;
+  font-size: 14px;
+}
+.preset-hint {
+  width: 100%;
+  font-size: 12px;
+  color: var(--gold-dim);
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}

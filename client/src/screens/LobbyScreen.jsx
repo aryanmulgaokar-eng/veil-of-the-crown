@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useGame } from "../GameContext";
 import ChatDrawer from "../components/ChatDrawer";
+import { PRESETS } from "../roles";
 
 const FACTION_DIST = {5:"4G / 1A", 6:"4G / 2A", 7:"5G / 2A", 8:"6G / 2A", 9:"6G / 3A", 10:"7G / 3A"};
 
@@ -12,6 +13,7 @@ export default function LobbyScreen() {
   const dist = FACTION_DIST[count] ?? (count < 5 ? `Need ${5 - count} more` : "Full");
   const maxPlayers = room?.maxPlayers ?? 10;
   const readyCount = room?.players?.filter((p) => p.isReady && p.connected).length ?? 0;
+  const preset = room?.preset ?? "FIRST_COUNCIL";
 
   function copyCode() {
     navigator.clipboard.writeText(room.code).catch(() => {});
@@ -23,6 +25,7 @@ export default function LobbyScreen() {
   function kick(id) { emit("kick_player", { targetId: id }); }
   function toggleReady() { emit("toggle_ready"); }
   function setMax(n) { emit("set_max_players", { max: n }); }
+  function setPreset(p) { emit("set_preset", { preset: p }); }
 
   return (
     <div className="screen">
@@ -50,19 +53,46 @@ export default function LobbyScreen() {
 
       {/* Host seat cap control */}
       {me?.isHost && (
-        <div className="seat-cap-row">
-          <span className="seat-cap-label">Max players:</span>
-          <div className="seat-cap-controls">
-            {[5,6,7,8,9,10].map((n) => (
-              <button
-                key={n}
-                className={`btn btn-sm${maxPlayers === n ? " btn-primary" : " btn-ghost"}`}
-                onClick={() => setMax(n)}
-              >
-                {n}
-              </button>
-            ))}
+        <>
+          <div className="seat-cap-row">
+            <span className="seat-cap-label">Max players:</span>
+            <div className="seat-cap-controls">
+              {[5,6,7,8,9,10].map((n) => (
+                <button
+                  key={n}
+                  className={`btn btn-sm${maxPlayers === n ? " btn-primary" : " btn-ghost"}`}
+                  onClick={() => setMax(n)}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
           </div>
+          <div className="preset-row">
+            <span className="seat-cap-label">Game mode:</span>
+            <div className="preset-controls">
+              {Object.values(PRESETS).map((p) => (
+                <button
+                  key={p.id}
+                  className={`btn btn-sm preset-btn${preset === p.id ? " btn-primary" : " btn-ghost"}`}
+                  onClick={() => setPreset(p.id)}
+                  title={p.description}
+                >
+                  {p.name}
+                </button>
+              ))}
+            </div>
+          </div>
+          {preset === "SECRETS_OF_THE_ARCHIVE" && (
+            <div className="preset-hint">
+              ✦ One Guardian becomes the <strong>Archivist</strong> (+1 token) · One Agent becomes the <strong>Whisperer</strong> (free Undermine)
+            </div>
+          )}
+        </>
+      )}
+      {!me?.isHost && (
+        <div style={{ fontSize: 12, color: "var(--text-faint)", marginBottom: 8 }}>
+          Mode: <span style={{ color: "var(--gold-dim)" }}>{PRESETS[preset]?.name ?? preset}</span>
         </div>
       )}
 

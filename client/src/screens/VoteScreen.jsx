@@ -66,60 +66,63 @@ export default function VoteScreen() {
   }
 
   return (
-    <div className="screen">
-      <PhaseHeader room={room} />
-      <MeterBars stability={room.stability} discord={room.discord} />
+    <div className="screen screen--with-chat">
+      <div className="screen-main">
+        <PhaseHeader room={room} />
+        <MeterBars stability={room.stability} discord={room.discord} />
 
-      <p className="text-muted" style={{ fontSize: 13, marginBottom: 12, textAlign: "center" }}>
-        A or B with more votes wins. A tie or all-abstain stalls the policy.
-      </p>
+        <p className="text-muted" style={{ fontSize: 13, marginBottom: 12, textAlign: "center" }}>
+          A or B with more votes wins. A tie or all-abstain stalls the policy.
+        </p>
 
-      {crisis && (
-        <div style={{ width: "100%", marginBottom: 14 }}>
-          <div className="crisis-name" style={{ fontSize: "1.2rem", marginBottom: 10 }}>{crisis.name}</div>
-          <div className="policy-row">
-            <PolicyVoteCard
-              policy={crisis.policyA}
-              label="A"
-              n={n}
-              selected={myVote === "A"}
-              locked={locked}
-              onClick={() => vote("A")}
-            />
-            <PolicyVoteCard
-              policy={crisis.policyB}
-              label="B"
-              n={n}
-              selected={myVote === "B"}
-              locked={locked}
-              onClick={() => vote("B")}
-            />
+        {crisis && (
+          <div style={{ width: "100%", marginBottom: 14 }}>
+            <div className="crisis-name" style={{ fontSize: "1.2rem", marginBottom: 10 }}>{crisis.name}</div>
+            <div className="policy-row">
+              <PolicyVoteCard
+                policy={crisis.policyA}
+                label="A"
+                n={n}
+                selected={myVote === "A"}
+                locked={locked}
+                onClick={() => vote("A")}
+              />
+              <PolicyVoteCard
+                policy={crisis.policyB}
+                label="B"
+                n={n}
+                selected={myVote === "B"}
+                locked={locked}
+                onClick={() => vote("B")}
+              />
+            </div>
+            <button
+              className={`vote-btn${myVote === "ABSTAIN" ? " selected-abstain" : ""}`}
+              style={{ width: "100%", marginTop: 8 }}
+              onClick={() => vote("ABSTAIN")}
+              disabled={locked}
+            >
+              Abstain
+            </button>
           </div>
+        )}
+
+        <div className="lock-bar">
+          <span>{lockedCount}/{totalCount} locked</span>
+          <div className="spacer" />
           <button
-            className={`vote-btn${myVote === "ABSTAIN" ? " selected-abstain" : ""}`}
-            style={{ width: "100%", marginTop: 8 }}
-            onClick={() => vote("ABSTAIN")}
-            disabled={locked}
+            className="btn btn-primary"
+            onClick={lock}
+            disabled={locked || !myVote}
           >
-            Abstain
+            {locked ? "✓ Locked in" : "Lock Vote"}
           </button>
         </div>
-      )}
 
-      <div className="lock-bar">
-        <span>{lockedCount}/{totalCount} locked</span>
-        <div className="spacer" />
-        <button
-          className="btn btn-primary"
-          onClick={lock}
-          disabled={locked || !myVote}
-        >
-          {locked ? "✓ Locked in" : "Lock Vote"}
-        </button>
+        <EvidenceBoard />
+        <PlayerRoster players={room.players} myId={myId} showLock lockField="voteLocked" />
+        <div className="chat-spacer" />
       </div>
-
-      <EvidenceBoard />
-      <PlayerRoster players={room.players} myId={myId} showLock lockField="voteLocked" />
       <ChatDrawer />
     </div>
   );
