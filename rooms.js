@@ -153,10 +153,15 @@ function assignFactions(room) {
     }
   }
 
-  // Apply role-based starting tokens
+  // Apply role-based starting tokens; store max for token restore cap
   room.players.forEach((p) => {
     const role = ROLES[p.roleId];
-    if (role) p.tokens = role.startingTokens;
+    if (role) {
+      p.tokens = role.startingTokens;
+      p.maxTokens = role.startingTokens;
+    } else {
+      p.maxTokens = 4;
+    }
   });
 }
 

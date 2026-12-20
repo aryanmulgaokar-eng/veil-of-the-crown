@@ -38,18 +38,7 @@ function resolveChapter(room) {
   const totalDisruption = room.players.filter((p) => p.action === ACTIONS.UNDERMINE).length;
   const effort = Math.max(0, totalSupport - totalDisruption);
 
-  // Only count actions if influence phase actually ran
-  if (winningPolicy && outcome !== "STALL") {
-    room.publicActionCounts = {
-      SUPPORT: room.players.filter((p) => p.action === ACTIONS.SUPPORT).length,
-      SURGE: room.players.filter((p) => p.action === ACTIONS.SURGE).length,
-      RESERVE: room.players.filter((p) => p.action === ACTIONS.RESERVE || !p.action).length,
-      UNDERMINE: room.players.filter((p) => p.action === ACTIONS.UNDERMINE).length,
-    };
-  } else {
-    room.publicActionCounts = null; // influence was skipped (stall)
-  }
-
+  // Declare outcome first, then compute it — order matters (temporal dead zone)
   let stabilityChange = 0;
   let discordChange = 0;
   let outcome = "STALL";
@@ -71,6 +60,18 @@ function resolveChapter(room) {
       discordChange = policy.failDisc;
       outcome = "FAILURE";
     }
+  }
+
+  // Only count actions if influence phase actually ran (outcome is now safely declared above)
+  if (winningPolicy && outcome !== "STALL") {
+    room.publicActionCounts = {
+      SUPPORT: room.players.filter((p) => p.action === ACTIONS.SUPPORT).length,
+      SURGE: room.players.filter((p) => p.action === ACTIONS.SURGE).length,
+      RESERVE: room.players.filter((p) => p.action === ACTIONS.RESERVE || !p.action).length,
+      UNDERMINE: room.players.filter((p) => p.action === ACTIONS.UNDERMINE).length,
+    };
+  } else {
+    room.publicActionCounts = null; // influence was skipped (stall)
   }
 
   const prevStab = room.stability;
@@ -105,10 +106,10 @@ function resolveChapter(room) {
     individualVotes,
   });
 
-  // restore 1 token (not after final chapter)
+  // restore 1 token (not after final chapter); respect Archivist's 5-token max
   if (room.chapterIndex < CHAPTERS - 1) {
     room.players.forEach((p) => {
-      p.tokens = Math.min(4, p.tokens + 1);
+      p.tokens = Math.min(p.maxTokens ?? 4, p.tokens + 1);
     });
   }
 }

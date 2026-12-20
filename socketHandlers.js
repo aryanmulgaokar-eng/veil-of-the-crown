@@ -42,7 +42,6 @@ function allLocked(room, field) {
 // ----- Phase transition chain -----
 
 function startGame(io, room) {
-  assignFactions(room);
   room.selectedCrises = selectCrises();
   room.chapterIndex = 0;
   room.stability = 5;
@@ -55,17 +54,21 @@ function startGame(io, room) {
   room.gameWinner = null;
   room.accusationResult = null;
   room.finalRoles = null;
+  room.chapterResolved = false;
 
-  // Reset per-player state
+  // Reset per-player state first, then assignFactions so role-based tokens win
   room.players.forEach((p) => {
     p.tokens = 4;
+    p.maxTokens = 4;
     p.isReady = false;
     p.promise = "NONE";
     p.vote = null; p.voteLocked = false;
     p.action = null; p.actionLocked = false;
     p.accusation = null; p.accusationLocked = false;
-    p.faction = p.faction; // already set by assignFactions
   });
+
+  // assignFactions overwrites faction, roleId, tokens, maxTokens, undermineCost
+  assignFactions(room);
 
   schedulePhase(io, room, PHASES.DEAL, PHASE_DURATIONS[PHASES.DEAL], () => {
     startCrisisReveal(io, room);
@@ -99,7 +102,12 @@ function startPolicyVote(io, room) {
     room.winningPolicy = resolveVote(room);
     if (!room.winningPolicy) {
       // stall - skip influence
-      resolveChapter(room);
+      room.chapterResolved = false;
+      try {
+        resolveChapter(room);
+      } catch (err) {
+        console.error("[resolveChapter] error on stall:", room.code, err);
+      }
       startResolution(io, room);
     } else {
       startInfluence(io, room);
@@ -108,13 +116,20 @@ function startPolicyVote(io, room) {
 }
 
 function startInfluence(io, room) {
+  room.chapterResolved = false;
   schedulePhase(io, room, PHASES.INFLUENCE, PHASE_DURATIONS[PHASES.INFLUENCE], () => {
+    if (room.chapterResolved) return;
+    room.chapterResolved = true;
     // default unsubmitted actions to RESERVE
     room.players.forEach((p) => {
       if (!p.action) p.action = ACTIONS.RESERVE;
       if (!p.actionLocked) p.actionLocked = true;
     });
-    resolveChapter(room);
+    try {
+      resolveChapter(room);
+    } catch (err) {
+      console.error("[resolveChapter] error in timer callback:", room.code, err);
+    }
     startResolution(io, room);
   });
 }
@@ -332,8 +347,14 @@ module.exports = function registerHandlers(io) {
       me.actionLocked = true;
       broadcastRoomUpdate(io, room);
       if (allLocked(room, "actionLocked")) {
+        if (room.chapterResolved) return;
+        room.chapterResolved = true;
         clearPhaseTimer(room);
-        resolveChapter(room);
+        try {
+          resolveChapter(room);
+        } catch (err) {
+          console.error("[resolveChapter] error in lock_action:", room.code, err);
+        }
         startResolution(io, room);
       }
     });
