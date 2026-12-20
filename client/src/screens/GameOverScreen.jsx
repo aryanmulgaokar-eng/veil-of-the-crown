@@ -1,0 +1,120 @@
+import React from "react";
+import { useGame } from "../GameContext";
+import MeterBars from "../components/MeterBars";
+
+export default function GameOverScreen() {
+  const { room, me, emit } = useGame();
+  const winner = room?.gameWinner;
+  const guardianWin = winner === "GUARDIANS";
+  const accusation = room?.accusationResult;
+  const finalRoles = room?.finalRoles ?? [];
+  const log = room?.chapterLog ?? [];
+
+  function playAgain() { emit("play_again"); }
+
+  function deltaStr(v) {
+    if (v > 0) return `+${v}`;
+    return `${v}`;
+  }
+
+  return (
+    <div className="screen">
+      <div className={`outcome-banner outcome-banner--${guardianWin ? "guardians" : "agents"}`}>
+        <div className={`outcome-winner${guardianWin ? "" : " outcome-winner--agents"}`}>
+          {guardianWin ? "⚔️ Guardians Prevail" : "🕵️ Agents Triumph"}
+        </div>
+        <p style={{ color: "var(--text-muted)", fontSize: 14, marginTop: 6 }}>
+          {guardianWin
+            ? `Stability reached ${room?.stability} — Aurelia endures.`
+            : room?.discord >= 5
+            ? "Discord overwhelmed the city before the Final Council."
+            : `Stability was only ${room?.stability} — the city falls to shadow.`}
+        </p>
+      </div>
+
+      <MeterBars stability={room?.stability} discord={room?.discord} />
+
+      {/* Accusation result */}
+      {accusation && (
+        <div className="accusation-result" style={{ marginBottom: 16 }}>
+          <div className="section-title">The Accusation</div>
+          {accusation.accusedId ? (
+            <>
+              <div className="accused-name">{accusation.accusedName}</div>
+              <p className="text-muted" style={{ fontSize: 13 }}>
+                Received {accusation.votes} vote{accusation.votes !== 1 ? "s" : ""} ·{" "}
+                Was a <strong style={{ color: accusation.accusedFaction === "AGENT" ? "var(--agent)" : "var(--guardian)" }}>
+                  {accusation.accusedFaction === "AGENT" ? "Veiled Agent" : "Guardian"}
+                </strong>
+                {" "} · Stability {deltaStr(accusation.stabilityChange)}
+              </p>
+            </>
+          ) : (
+            <p className="text-muted" style={{ fontSize: 14 }}>
+              No valid accusation was made. {accusation.votes > 0 ? `Highest vote: ${accusation.votes}.` : "All abstained."}
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Role reveal */}
+      {finalRoles.length > 0 && (
+        <>
+          <div className="section-title">True Allegiances</div>
+          <div className="role-reveal-list" style={{ marginBottom: 16 }}>
+            {finalRoles.map((r) => (
+              <div key={r.id} className={`role-item role-item--${r.faction?.toLowerCase()}`}>
+                <span style={{ fontSize: 18 }}>{r.emoji}</span>
+                <span className="role-item-name">{r.name}</span>
+                <span className={`role-item-faction role-item-faction--${r.faction?.toLowerCase()}`}>
+                  {r.faction === "GUARDIAN" ? "⚔️ Guardian" : "🕵️ Veiled Agent"}
+                </span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {/* Chapter log */}
+      {log.length > 0 && (
+        <>
+          <div className="section-title">Chronicle of Crises</div>
+          <div className="flex-col" style={{ marginBottom: 16 }}>
+            {log.map((entry) => (
+              <div key={entry.chapterIndex} className="chapter-log-item">
+                <div className="log-crisis-name">
+                  Ch.{entry.chapterIndex + 1} — {entry.crisisName}
+                </div>
+                <div className="log-row">
+                  <span className={`log-tag log-tag--${entry.outcome.toLowerCase()}`}>{entry.outcome}</span>
+                  {entry.policy ? <span>Policy {entry.policy}</span> : <span>No policy</span>}
+                  <span style={{ marginLeft: "auto", color: "var(--gold)", fontSize: 12 }}>
+                    Stab {deltaStr(entry.stabilityChange)} / Disc {deltaStr(entry.discordChange)}
+                  </span>
+                </div>
+                {entry.aggregateActions && (
+                  <div className="action-breakdown" style={{ marginTop: 6 }}>
+                    <span className="action-chip">⬆ {entry.aggregateActions.SUPPORT}</span>
+                    <span className="action-chip">⚡ {entry.aggregateActions.SURGE}</span>
+                    <span className="action-chip">◦ {entry.aggregateActions.RESERVE}</span>
+                    <span className="action-chip" style={{ color: "var(--agent)" }}>⬇ {entry.aggregateActions.UNDERMINE}</span>
+                    <span className="action-chip">Effort: {entry.effort}</span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      <div className="flex-col">
+        {me?.isHost && (
+          <button className="btn btn-primary btn-lg btn-full" onClick={playAgain}>Play Again</button>
+        )}
+        <button className="btn btn-ghost btn-full" onClick={() => { emit("leave_room"); }}>
+          Leave
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,133 @@
+const crypto = require("crypto");
+const { nanoid } = require("nanoid");
+const {
+  PHASES, FACTIONS, FACTION_COUNTS,
+  STARTING_STABILITY, STARTING_DISCORD, STARTING_TOKENS,
+} = require("./constants");
+const { CRISES } = require("./crises");
+
+const rooms = new Map();
+
+function generateCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
+
+function makePlayer(name, emoji, socketId) {
+  return {
+    id: socketId,
+    name,
+    emoji: emoji || "🎭",
+    connected: true,
+    isHost: false,
+    isReady: false,
+    faction: null,
+    tokens: STARTING_TOKENS,
+    promise: "NONE",
+    vote: null,
+    voteLocked: false,
+    action: null,
+    actionLocked: false,
+    accusation: null,
+    accusationLocked: false,
+    reconnectToken: crypto.randomBytes(16).toString("hex"),
+    number: 0,
+  };
+}
+
+function createRoom(hostName, hostEmoji, hostSocketId) {
+  let code;
+  do { code = generateCode(); } while (rooms.has(code));
+
+  const host = makePlayer(hostName, hostEmoji, hostSocketId);
+  host.isHost = true;
+  host.number = 1;
+
+  const room = {
+    code,
+    phase: PHASES.LOBBY,
+    players: [host],
+    pendingReconnects: new Map(),
+    phaseTimer: null,
+    stability: STARTING_STABILITY,
+    discord: STARTING_DISCORD,
+    chapterIndex: 0,
+    selectedCrises: [],
+    chapterLog: [],
+    winningPolicy: null,
+    publicVoteTally: null,
+    publicActionCounts: null,
+    accusationTally: null,
+    gameWinner: null,
+    accusationResult: null,
+    finalRoles: null,
+    deadlineAt: null,
+    chat: [],
+  };
+
+  rooms.set(code, room);
+  return room;
+}
+
+function addPlayer(room, name, emoji, socketId) {
+  const player = makePlayer(name, emoji, socketId);
+  player.number = room.players.length + 1;
+  room.players.push(player);
+  return player;
+}
+
+function findPlayerByReconnectToken(room, token) {
+  if (!token || typeof token !== "string") return null;
+  return room.players.find((p) => p.reconnectToken === token) ?? null;
+}
+
+function remapPlayerId(room, oldId, newId) {
+  const player = room.players.find((p) => p.id === oldId);
+  if (!player) return;
+  player.id = newId;
+  player.connected = true;
+}
+
+function isNameTaken(room, name, excludeId = null) {
+  return room.players.some(
+    (p) => p.id !== excludeId && p.name.trim().toLowerCase() === name.trim().toLowerCase()
+  );
+}
+
+function getRoom(code) {
+  return rooms.get(code) ?? null;
+}
+
+function removeRoom(code) {
+  rooms.delete(code);
+}
+
+function selectCrises() {
+  const shuffled = [...CRISES].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, 4).map((c) => c.id);
+}
+
+function getCrisisById(id) {
+  return CRISES.find((c) => c.id === id) ?? null;
+}
+
+function assignFactions(room) {
+  const n = room.players.filter((p) => p.connected).length;
+  const dist = FACTION_COUNTS[n] ?? FACTION_COUNTS[5];
+  const factionList = [
+    ...Array(dist.GUARDIAN).fill(FACTIONS.GUARDIAN),
+    ...Array(dist.AGENT).fill(FACTIONS.AGENT),
+  ].sort(() => Math.random() - 0.5);
+
+  room.players.forEach((p, i) => {
+    p.faction = factionList[i] ?? FACTIONS.GUARDIAN;
+  });
+}
+
+module.exports = {
+  rooms, createRoom, addPlayer, findPlayerByReconnectToken,
+  remapPlayerId, isNameTaken, getRoom, removeRoom,
+  selectCrises, getCrisisById, assignFactions,
+};
