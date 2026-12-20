@@ -38,12 +38,17 @@ function resolveChapter(room) {
   const totalDisruption = room.players.filter((p) => p.action === ACTIONS.UNDERMINE).length;
   const effort = Math.max(0, totalSupport - totalDisruption);
 
-  room.publicActionCounts = {
-    SUPPORT: room.players.filter((p) => p.action === ACTIONS.SUPPORT).length,
-    SURGE: room.players.filter((p) => p.action === ACTIONS.SURGE).length,
-    RESERVE: room.players.filter((p) => p.action === ACTIONS.RESERVE || !p.action).length,
-    UNDERMINE: room.players.filter((p) => p.action === ACTIONS.UNDERMINE).length,
-  };
+  // Only count actions if influence phase actually ran
+  if (winningPolicy && outcome !== "STALL") {
+    room.publicActionCounts = {
+      SUPPORT: room.players.filter((p) => p.action === ACTIONS.SUPPORT).length,
+      SURGE: room.players.filter((p) => p.action === ACTIONS.SURGE).length,
+      RESERVE: room.players.filter((p) => p.action === ACTIONS.RESERVE || !p.action).length,
+      UNDERMINE: room.players.filter((p) => p.action === ACTIONS.UNDERMINE).length,
+    };
+  } else {
+    room.publicActionCounts = null; // influence was skipped (stall)
+  }
 
   let stabilityChange = 0;
   let discordChange = 0;
@@ -68,8 +73,16 @@ function resolveChapter(room) {
     }
   }
 
+  const prevStab = room.stability;
+  const prevDisc = room.discord;
   room.stability = clampStability(room.stability + stabilityChange);
   room.discord = clampDiscord(room.discord + discordChange);
+  // Store actual applied deltas (after clamping), not nominal policy values
+  const actualStabilityChange = room.stability - prevStab;
+  const actualDiscordChange = room.discord - prevDisc;
+
+  // Individual vote breakdown for evidence timeline
+  const individualVotes = room.players.map((p) => ({ name: p.name, vote: p.vote || "ABSTAIN" }));
 
   room.chapterLog.push({
     chapterIndex: room.chapterIndex,
@@ -77,14 +90,17 @@ function resolveChapter(room) {
     crisisName: crisis?.name ?? "Unknown",
     policy: winningPolicy,
     outcome,
-    stabilityChange,
-    discordChange,
+    stabilityChange: actualStabilityChange,
+    discordChange: actualDiscordChange,
+    nominalStabilityChange: stabilityChange,
+    nominalDiscordChange: discordChange,
     stabilityAfter: room.stability,
     discordAfter: room.discord,
-    aggregateActions: { ...room.publicActionCounts },
-    effort,
-    totalSupport,
-    totalDisruption,
+    aggregateActions: room.publicActionCounts ? { ...room.publicActionCounts } : null,
+    effort: outcome !== "STALL" ? effort : null,
+    totalSupport: outcome !== "STALL" ? totalSupport : null,
+    totalDisruption: outcome !== "STALL" ? totalDisruption : null,
+    individualVotes,
   });
 
   // restore 1 token (not after final chapter)

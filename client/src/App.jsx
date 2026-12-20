@@ -1,5 +1,6 @@
 import React from "react";
 import { GameProvider, useGame } from "./GameContext";
+import PlayerHUD from "./components/PlayerHUD";
 import HomeScreen from "./screens/HomeScreen";
 import LobbyScreen from "./screens/LobbyScreen";
 import RoleRevealScreen from "./screens/RoleRevealScreen";
@@ -37,6 +38,7 @@ export default function App() {
     <GameProvider>
       <div className="app-wrap">
         <ConnBanner />
+        <PlayerHUD />
         <Router />
       </div>
     </GameProvider>

@@ -34,7 +34,7 @@ export default function ChatDrawer({ defaultOpen = false }) {
         <div className="chat-toggle" onClick={() => setOpen((o) => !o)}>
           <span>💬 Chat</span>
           {unread && <span style={{ marginLeft: 4, color: "var(--gold)", fontSize: 11 }}>●</span>}
-          <span style={{ marginLeft: "auto" }}>{open ? "▾" : "▴"}</span>
+          <span style={{ marginLeft: "auto", fontSize: 16 }}>{open ? "✕" : "▴"}</span>
         </div>
         <div className={`chat-body${open ? " open" : ""}`}>
           <div className="chat-messages" ref={msgRef}>

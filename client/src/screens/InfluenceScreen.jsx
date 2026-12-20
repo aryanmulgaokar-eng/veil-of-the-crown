@@ -43,7 +43,7 @@ export default function InfluenceScreen() {
           </span>
         </div>
         <p className="text-muted" style={{ fontSize: 13 }}>
-          Secretly choose how to spend your influence. No one will see your choice until resolution.
+          Secretly choose how to spend your influence. Aggregate counts are shown after resolution; individual choices revealed only at game end.
         </p>
       </div>
 

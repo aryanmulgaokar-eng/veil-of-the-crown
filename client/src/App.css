@@ -702,6 +702,72 @@ input::placeholder { color: var(--text-faint); }
 .role-item-faction--guardian { color: var(--guardian); }
 .role-item-faction--agent { color: var(--agent); }
 
+/* ── Player HUD ─────────────────────────────────────────────── */
+.player-hud {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  width: 100%;
+}
+
+.hud-faction {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.hud-faction:hover { opacity: 0.8; }
+
+.hud-faction--guardian { border-color: var(--guardian); color: var(--guardian); }
+.hud-faction--agent { border-color: var(--agent); color: var(--agent); }
+
+.hud-tokens {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.hud-token-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.hud-chapter {
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-left: auto;
+}
+
+/* ── Policy vote card (clickable) ───────────────────────────── */
+.policy-vote-card {
+  background: var(--surface-raised);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  font-family: inherit;
+}
+.policy-vote-card:hover:not(:disabled) { border-color: var(--border-bright); }
+.policy-vote-card.selected { border-color: var(--gold); background: var(--gold-faint); }
+
 /* ── Chat drawer ────────────────────────────────────────────── */
 .chat-drawer {
   position: fixed;
@@ -772,6 +838,38 @@ input::placeholder { color: var(--text-faint); }
 
 /* ── Chat spacer (keeps content above fixed drawer) ─────────── */
 .chat-spacer { height: 48px; }
+
+/* ── Desktop: side-panel chat on action screens ─────────────── */
+@media (min-width: 700px) {
+  .screen--with-chat {
+    flex-direction: row;
+    align-items: flex-start;
+    max-width: 900px;
+    gap: 24px;
+  }
+  .screen--with-chat .screen-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .screen--with-chat .chat-spacer { display: none; }
+  .screen--with-chat .chat-drawer {
+    position: sticky;
+    top: 56px;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 260px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .screen--with-chat .chat-body { height: 0; }
+  .screen--with-chat .chat-body.open { height: 340px; }
+}
 
 /* ── How-to-play modal ──────────────────────────────────────── */
 .modal-overlay {
