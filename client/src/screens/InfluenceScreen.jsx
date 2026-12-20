@@ -13,9 +13,12 @@ const BASE_ACTIONS = [
   { id: "UNDERMINE", name: "Undermine", cost: 1, effect: "+1 Disruption", desc: "Sabotage the effort secretly", cls: "undermine" },
 ];
 
+function signStr(v) { return v > 0 ? `+${v}` : `${v}`; }
+
 export default function InfluenceScreen() {
   const { room, me, emit, myId } = useGame();
   const tokens = room?.myTokens ?? 0;
+  const maxTokens = room?.myMaxTokens ?? 4;
   const myAction = room?.myAction;
   const locked = me?.actionLocked ?? false;
   const undermineCost = room?.myUndermineCost ?? 1;
@@ -25,6 +28,10 @@ export default function InfluenceScreen() {
   const lockedCount = room?.players?.filter((p) => p.actionLocked).length ?? 0;
   const totalCount = room?.players?.filter((p) => p.connected).length ?? 0;
   const winningPolicy = room?.winningPolicy;
+  const crisis = room?.currentCrisis;
+  const policy = winningPolicy === "A" ? crisis?.policyA : winningPolicy === "B" ? crisis?.policyB : null;
+  const L = Math.ceil(totalCount / 2);
+  const threshold = policy ? ((policy.threshold ?? 0) === 0 ? L : L + 1) : null;
 
   function selectAction(id) {
     if (locked) return;
@@ -42,23 +49,41 @@ export default function InfluenceScreen() {
       <PhaseHeader room={room} />
       <MeterBars stability={room.stability} discord={room.discord} />
 
-      <div className="card" style={{ marginBottom: 16 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-          <span style={{ color: "var(--gold)", fontFamily: "'Crimson Text', serif", fontSize: "1.1rem" }}>
-            {winningPolicy ? `Policy ${winningPolicy} advancing` : "Policy outcome unclear"}
-          </span>
+      {policy ? (
+        <div className="card" style={{ marginBottom: 16 }}>
+          <div style={{ color: "var(--gold)", fontFamily: "'Crimson Text', serif", fontSize: "1.1rem", marginBottom: 4 }}>
+            Policy {winningPolicy}: {policy.title}
+          </div>
+          {policy.desc && (
+            <p className="text-muted" style={{ fontSize: 13, marginBottom: 6 }}>
+              {policy.desc}
+            </p>
+          )}
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", fontSize: 12, color: "var(--text-faint)", marginBottom: 4 }}>
+            <span>✓ Success: Stab {signStr(policy.successStab)} / Discord {signStr(policy.successDisc)}</span>
+            <span>✗ Failure: Stab {signStr(policy.failStab)} / Discord {signStr(policy.failDisc)}</span>
+          </div>
+          <div style={{ fontSize: 12, color: "var(--gold-dim)" }}>
+            Effort needed: {threshold} · Net = Support + Surge×2 − Undermine
+          </div>
         </div>
-        <p className="text-muted" style={{ fontSize: 13 }}>
-          Secretly choose how to spend your influence. Aggregate counts are shown after resolution; individual choices revealed only at game end.
-        </p>
-      </div>
+      ) : (
+        <div className="card" style={{ marginBottom: 16 }}>
+          <span style={{ color: "var(--gold)", fontFamily: "'Crimson Text', serif", fontSize: "1.1rem" }}>
+            Policy outcome unclear
+          </span>
+          <p className="text-muted" style={{ fontSize: 13, marginTop: 6 }}>
+            Secretly choose how to spend your influence.
+          </p>
+        </div>
+      )}
 
       <div className="tokens-row" style={{ marginBottom: 12 }}>
         <span>Tokens:</span>
-        {Array.from({ length: 4 }).map((_, i) => (
+        {Array.from({ length: maxTokens }).map((_, i) => (
           <div key={i} className={`token-pip${i < tokens ? "" : " empty"}`} />
         ))}
-        <span style={{ marginLeft: 4 }}>{tokens} remaining</span>
+        <span style={{ marginLeft: 4 }}>{tokens} / {maxTokens}</span>
       </div>
 
       <div className="action-grid">

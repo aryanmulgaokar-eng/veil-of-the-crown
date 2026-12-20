@@ -141,9 +141,9 @@ export default function ResolutionScreen() {
                 <div className="log-crisis-name">Ch.{entry.chapterIndex + 1} — {entry.crisisName}</div>
                 <div className="log-row">
                   <span className={`log-tag log-tag--${entry.outcome.toLowerCase()}`}>{entry.outcome}</span>
-                  {entry.policy ? <span>Policy {entry.policy}</span> : <span>Stall</span>}
+                  {entry.winningPolicy ? <span>Policy {entry.winningPolicy}</span> : <span>Stall</span>}
                   <span style={{ marginLeft: "auto", fontSize: 12 }}>
-                    Stab {deltaStr(entry.stabilityChange)} / Disc {deltaStr(entry.discordChange)}
+                    Stab {deltaStr(entry.actualStabilityChange ?? 0)} / Disc {deltaStr(entry.actualDiscordChange ?? 0)}
                   </span>
                 </div>
               </div>

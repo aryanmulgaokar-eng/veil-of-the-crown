@@ -105,6 +105,36 @@ export default function GameOverScreen() {
                     <span className="action-chip">Effort: {entry.effort}</span>
                   </div>
                 )}
+                {entry.individualVotes && (
+                  <details style={{ marginTop: 6 }}>
+                    <summary style={{ cursor: "pointer", fontSize: 12, color: "var(--gold-dim)" }}>Ballots</summary>
+                    <div style={{ marginTop: 4, display: "flex", flexDirection: "column", gap: 2 }}>
+                      {entry.individualVotes.map((v, i) => (
+                        <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: 12 }}>
+                          <span style={{ color: "var(--text-muted)" }}>{v.name}</span>
+                          <span style={{ fontWeight: 600, color: v.vote === "A" ? "var(--guardian)" : v.vote === "B" ? "var(--gold)" : "var(--text-faint)" }}>
+                            {v.vote === "ABSTAIN" ? "—" : v.vote}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                )}
+                {entry.individualActions && (
+                  <details style={{ marginTop: 4 }}>
+                    <summary style={{ cursor: "pointer", fontSize: 12, color: "var(--gold-dim)" }}>Influence actions</summary>
+                    <div style={{ marginTop: 4, display: "flex", flexDirection: "column", gap: 2 }}>
+                      {entry.individualActions.map((a, i) => (
+                        <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: 12 }}>
+                          <span style={{ color: "var(--text-muted)" }}>{a.name}</span>
+                          <span style={{ fontWeight: 600, color: a.action === "UNDERMINE" ? "var(--agent)" : a.action === "SURGE" ? "var(--gold)" : "var(--text-muted)" }}>
+                            {a.action}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                )}
               </div>
             ))}
           </div>

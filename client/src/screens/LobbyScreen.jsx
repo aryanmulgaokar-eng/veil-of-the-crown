@@ -12,8 +12,23 @@ export default function LobbyScreen() {
   const count = room?.players?.filter((p) => p.connected).length ?? 0;
   const dist = FACTION_DIST[count] ?? (count < 5 ? `Need ${5 - count} more` : "Full");
   const maxPlayers = room?.maxPlayers ?? 10;
-  const readyCount = room?.players?.filter((p) => p.isReady && p.connected).length ?? 0;
   const preset = room?.preset ?? "FIRST_COUNCIL";
+  // Readiness: derived from eligible (non-host) connected seats only
+  const nonHostPlayers = room?.players?.filter((p) => !p.isHost && p.connected) ?? [];
+  const readyCount = nonHostPlayers.filter((p) => p.isReady).length;
+  const eligibleCount = nonHostPlayers.length;
+  // Start validation
+  const isArchive = preset === "SECRETS_OF_THE_ARCHIVE";
+  const archiveOk = !isArchive || count >= 6;
+  const allReady = eligibleCount > 0 && readyCount === eligibleCount;
+  const canStart = count >= 5 && allReady && archiveOk;
+  const startHint = count < 5
+    ? `Need ${5 - count} more player${5 - count !== 1 ? "s" : ""}`
+    : !archiveOk
+    ? "Secrets of the Archive needs 6+ players"
+    : !allReady
+    ? `${eligibleCount - readyCount} player${eligibleCount - readyCount !== 1 ? "s" : ""} not ready`
+    : "";
 
   function copyCode() {
     navigator.clipboard.writeText(room.code).catch(() => {});
@@ -62,6 +77,8 @@ export default function LobbyScreen() {
                   key={n}
                   className={`btn btn-sm${maxPlayers === n ? " btn-primary" : " btn-ghost"}`}
                   onClick={() => setMax(n)}
+                  disabled={n < count}
+                  title={n < count ? `${count} players in room — kick one first` : ""}
                 >
                   {n}
                 </button>
@@ -71,16 +88,20 @@ export default function LobbyScreen() {
           <div className="preset-row">
             <span className="seat-cap-label">Game mode:</span>
             <div className="preset-controls">
-              {Object.values(PRESETS).map((p) => (
-                <button
-                  key={p.id}
-                  className={`btn btn-sm preset-btn${preset === p.id ? " btn-primary" : " btn-ghost"}`}
-                  onClick={() => setPreset(p.id)}
-                  title={p.description}
-                >
-                  {p.name}
-                </button>
-              ))}
+              {Object.values(PRESETS).map((p) => {
+                const needsSix = p.id === "SECRETS_OF_THE_ARCHIVE" && count < 6;
+                return (
+                  <button
+                    key={p.id}
+                    className={`btn btn-sm preset-btn${preset === p.id ? " btn-primary" : " btn-ghost"}`}
+                    onClick={() => setPreset(p.id)}
+                    disabled={needsSix}
+                    title={needsSix ? "Requires 6+ players" : p.description}
+                  >
+                    {p.name}
+                  </button>
+                );
+              })}
             </div>
           </div>
           {preset === "SECRETS_OF_THE_ARCHIVE" && (
@@ -134,14 +155,14 @@ export default function LobbyScreen() {
         {me?.isHost && (
           <>
             <div className="ready-tally">
-              {readyCount} of {count - 1} players ready
+              {readyCount} of {eligibleCount} player{eligibleCount !== 1 ? "s" : ""} ready
             </div>
             <button
               className="btn btn-primary btn-lg btn-full"
-              disabled={count < 5}
+              disabled={!canStart}
               onClick={start}
             >
-              {count < 5 ? `Need ${5 - count} more players` : "Begin the Session"}
+              {startHint || "Begin the Session"}
             </button>
           </>
         )}

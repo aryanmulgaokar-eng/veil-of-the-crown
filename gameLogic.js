@@ -82,8 +82,11 @@ function resolveChapter(room) {
   const actualStabilityChange = room.stability - prevStab;
   const actualDiscordChange = room.discord - prevDisc;
 
-  // Individual vote breakdown for evidence timeline
+  // Per-player breakdowns for final reveal
   const individualVotes = room.players.map((p) => ({ name: p.name, vote: p.vote || "ABSTAIN" }));
+  const individualActions = outcome !== "STALL"
+    ? room.players.map((p) => ({ name: p.name, action: p.action || "RESERVE" }))
+    : null;
 
   room.chapterLog.push({
     chapterIndex: room.chapterIndex,
@@ -104,6 +107,7 @@ function resolveChapter(room) {
     totalSupport: outcome !== "STALL" ? totalSupport : null,
     totalDisruption: outcome !== "STALL" ? totalDisruption : null,
     individualVotes,
+    individualActions,
   });
 
   // restore 1 token (not after final chapter); respect Archivist's 5-token max
@@ -229,6 +233,7 @@ function sanitizeRoomForPlayer(room, playerId) {
     myRoleId: me?.roleId ?? null,
     myUndermineCost: me?.undermineCost ?? 1,
     myTokens: me?.tokens ?? 0,
+    myMaxTokens: me?.maxTokens ?? 4,
     myVote: me?.vote ?? null,
     myAction: me?.action ?? null,
     myPromise: me?.promise ?? "NONE",

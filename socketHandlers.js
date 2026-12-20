@@ -233,7 +233,16 @@ module.exports = function registerHandlers(io) {
       if (!me?.isHost) return;
       if (room.phase !== PHASES.LOBBY) return;
       const connected = room.players.filter((p) => p.connected).length;
-      if (connected < 5) return socket.emit("error", { message: "Need at least 5 players" });
+      if (connected < 5) return socket.emit("error", { message: "Need at least 5 players to start" });
+      if (room.preset === "SECRETS_OF_THE_ARCHIVE" && connected < 6) {
+        return socket.emit("error", { message: "Secrets of the Archive requires at least 6 players" });
+      }
+      const nonHostConnected = room.players.filter((p) => p.connected && !p.isHost);
+      const allReady = nonHostConnected.every((p) => p.isReady);
+      if (!allReady) {
+        const unready = nonHostConnected.filter((p) => !p.isReady).length;
+        return socket.emit("error", { message: `${unready} player${unready !== 1 ? "s" : ""} not ready yet` });
+      }
       startGame(io, room);
     });
 
@@ -241,7 +250,7 @@ module.exports = function registerHandlers(io) {
       const room = getRoom(socket.data.roomCode);
       if (!room) return;
       const me = room.players.find((p) => p.id === socket.id);
-      if (!me || room.phase !== PHASES.LOBBY) return;
+      if (!me || me.isHost || room.phase !== PHASES.LOBBY) return;
       me.isReady = !me.isReady;
       broadcastRoomUpdate(io, room);
     });
@@ -253,7 +262,12 @@ module.exports = function registerHandlers(io) {
       if (!me?.isHost || room.phase !== PHASES.LOBBY) return;
       const valid = ["FIRST_COUNCIL", "SECRETS_OF_THE_ARCHIVE"];
       if (!valid.includes(preset)) return;
+      if (preset === "SECRETS_OF_THE_ARCHIVE") {
+        const connected = room.players.filter((p) => p.connected).length;
+        if (connected < 6) return socket.emit("error", { message: "Secrets of the Archive requires 6+ players" });
+      }
       room.preset = preset;
+      room.players.forEach((p) => { if (!p.isHost) p.isReady = false; });
       broadcastRoomUpdate(io, room);
     });
 
@@ -264,13 +278,12 @@ module.exports = function registerHandlers(io) {
       if (!me?.isHost || room.phase !== PHASES.LOBBY) return;
       const n = parseInt(max, 10);
       if (isNaN(n) || n < 5 || n > 10) return;
-      room.maxPlayers = n;
-      // kick players beyond new cap
-      while (room.players.length > n) {
-        const kicked = room.players.pop();
-        const ks = io.sockets.sockets.get(kicked.id);
-        if (ks) { ks.leave(room.code); ks.emit("kicked"); }
+      const occupied = room.players.filter((p) => p.connected).length;
+      if (n < occupied) {
+        return socket.emit("error", { message: `${occupied} players are in the room — kick one first to lower the cap` });
       }
+      room.maxPlayers = n;
+      room.players.forEach((p) => { if (!p.isHost) p.isReady = false; });
       broadcastRoomUpdate(io, room);
     });
 
@@ -415,7 +428,10 @@ module.exports = function registerHandlers(io) {
       const target = room.players.find((p) => p.id === targetId);
       if (!target) return;
       me.isHost = false;
+      // ex-host re-enters the guest ready pool, start unready
+      if (room.phase === PHASES.LOBBY) me.isReady = false;
       target.isHost = true;
+      target.isReady = false; // new host is not in guest ready pool
       broadcastRoomUpdate(io, room);
     });
 
@@ -465,6 +481,7 @@ module.exports = function registerHandlers(io) {
         if (player.isHost && room.players.length > 0) {
           const next = room.players.slice().sort((a, b) => a.joinedAt - b.joinedAt)[0];
           next.isHost = true;
+          next.isReady = false; // new host exits the guest ready pool
         }
         broadcastRoomUpdate(io, room);
         return;
