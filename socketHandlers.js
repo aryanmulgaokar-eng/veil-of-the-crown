@@ -188,6 +188,11 @@ module.exports = function registerHandlers(io) {
         if (tokenPlayer && tokenPlayer.name.trim().toLowerCase() === name.trim().toLowerCase()) {
           const pt = room.pendingReconnects.get(tokenPlayer.id);
           if (pt) { clearTimeout(pt); room.pendingReconnects.delete(tokenPlayer.id); }
+          // cancel pending host migration if the host is back
+          if (tokenPlayer.isHost && room.hostMigrationTimer) {
+            clearTimeout(room.hostMigrationTimer);
+            room.hostMigrationTimer = null;
+          }
           remapPlayerId(room, tokenPlayer.id, socket.id);
           socket.join(room.code);
           socket.data.roomCode = room.code;
@@ -197,7 +202,7 @@ module.exports = function registerHandlers(io) {
       }
 
       if (room.phase !== PHASES.LOBBY) return socket.emit("error", { message: "Game already started" });
-      if (room.players.length >= 10) return socket.emit("error", { message: "Room is full" });
+      if (room.players.length >= (room.maxPlayers || 10)) return socket.emit("error", { message: "Room is full" });
       if (isNameTaken(room, name)) return socket.emit("error", { message: "Name already taken" });
 
       addPlayer(room, name, emoji, socket.id);
@@ -215,6 +220,32 @@ module.exports = function registerHandlers(io) {
       const connected = room.players.filter((p) => p.connected).length;
       if (connected < 5) return socket.emit("error", { message: "Need at least 5 players" });
       startGame(io, room);
+    });
+
+    socket.on("toggle_ready", () => {
+      const room = getRoom(socket.data.roomCode);
+      if (!room) return;
+      const me = room.players.find((p) => p.id === socket.id);
+      if (!me || room.phase !== PHASES.LOBBY) return;
+      me.isReady = !me.isReady;
+      broadcastRoomUpdate(io, room);
+    });
+
+    socket.on("set_max_players", ({ max } = {}) => {
+      const room = getRoom(socket.data.roomCode);
+      if (!room) return;
+      const me = room.players.find((p) => p.id === socket.id);
+      if (!me?.isHost || room.phase !== PHASES.LOBBY) return;
+      const n = parseInt(max, 10);
+      if (isNaN(n) || n < 5 || n > 10) return;
+      room.maxPlayers = n;
+      // kick players beyond new cap
+      while (room.players.length > n) {
+        const kicked = room.players.pop();
+        const ks = io.sockets.sockets.get(kicked.id);
+        if (ks) { ks.leave(room.code); ks.emit("kicked"); }
+      }
+      broadcastRoomUpdate(io, room);
     });
 
     socket.on("player_ready", () => {
@@ -399,14 +430,32 @@ module.exports = function registerHandlers(io) {
       if (room.phase === PHASES.LOBBY) {
         room.players = room.players.filter((p) => p.id !== socket.id);
         if (room.players.length === 0) { removeRoom(room.code); return; }
-        if (player.isHost && room.players.length > 0) room.players[0].isHost = true;
+        if (player.isHost && room.players.length > 0) {
+          const next = room.players.slice().sort((a, b) => a.joinedAt - b.joinedAt)[0];
+          next.isHost = true;
+        }
         broadcastRoomUpdate(io, room);
         return;
       }
 
+      // mid-game host migration: 20s grace then transfer to earliest-joined connected player
+      if (player.isHost) {
+        room.hostMigrationTimer = setTimeout(() => {
+          room.hostMigrationTimer = null;
+          const candidate = room.players
+            .filter((p) => p.connected && !p.isHost)
+            .sort((a, b) => a.joinedAt - b.joinedAt)[0];
+          if (candidate) {
+            player.isHost = false;
+            candidate.isHost = true;
+            broadcastRoomUpdate(io, room);
+          }
+        }, 20000);
+      }
+
       const timer = setTimeout(() => {
         room.pendingReconnects.delete(player.id);
-        // player stays in roster as disconnected but can't play
+        // cancel host migration if they reconnect
         broadcastRoomUpdate(io, room);
       }, GRACE_MS);
       room.pendingReconnects.set(player.id, timer);

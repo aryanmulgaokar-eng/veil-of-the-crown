@@ -4,6 +4,7 @@ import MeterBars from "../components/MeterBars";
 import PhaseHeader from "../components/PhaseHeader";
 import PlayerRoster from "../components/PlayerRoster";
 import ChatDrawer from "../components/ChatDrawer";
+import EvidenceBoard from "../components/EvidenceBoard";
 
 const ACTIONS = [
   { id: "SUPPORT", name: "Support", cost: 1, effect: "+1 Effort", desc: "Add momentum to the winning policy", cls: "support" },
@@ -85,6 +86,7 @@ export default function InfluenceScreen() {
         </button>
       </div>
 
+      <EvidenceBoard />
       <PlayerRoster players={room.players} myId={myId} showLock lockField="actionLocked" />
       <ChatDrawer />
     </div>

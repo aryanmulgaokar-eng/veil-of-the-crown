@@ -4,6 +4,7 @@ import MeterBars from "../components/MeterBars";
 import PhaseHeader from "../components/PhaseHeader";
 import PlayerRoster from "../components/PlayerRoster";
 import ChatDrawer from "../components/ChatDrawer";
+import EvidenceBoard from "../components/EvidenceBoard";
 
 function effectStr(val) {
   if (val > 0) return { label: `+${val}`, cls: "pos" };
@@ -117,6 +118,7 @@ export default function VoteScreen() {
         </button>
       </div>
 
+      <EvidenceBoard />
       <PlayerRoster players={room.players} myId={myId} showLock lockField="voteLocked" />
       <ChatDrawer />
     </div>

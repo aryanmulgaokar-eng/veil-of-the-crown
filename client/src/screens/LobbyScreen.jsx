@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useGame } from "../GameContext";
 import ChatDrawer from "../components/ChatDrawer";
 
-const FACTION_DIST = {5:"4G/1A", 6:"4G/2A", 7:"5G/2A", 8:"6G/2A", 9:"6G/3A", 10:"7G/3A"};
+const FACTION_DIST = {5:"4G / 1A", 6:"4G / 2A", 7:"5G / 2A", 8:"6G / 2A", 9:"6G / 3A", 10:"7G / 3A"};
 
 export default function LobbyScreen() {
   const { room, me, emit, leaveRoom, errorMsg, setErrorMsg } = useGame();
@@ -10,6 +10,8 @@ export default function LobbyScreen() {
 
   const count = room?.players?.filter((p) => p.connected).length ?? 0;
   const dist = FACTION_DIST[count] ?? (count < 5 ? `Need ${5 - count} more` : "Full");
+  const maxPlayers = room?.maxPlayers ?? 10;
+  const readyCount = room?.players?.filter((p) => p.isReady && p.connected).length ?? 0;
 
   function copyCode() {
     navigator.clipboard.writeText(room.code).catch(() => {});
@@ -19,6 +21,8 @@ export default function LobbyScreen() {
 
   function start() { emit("start_game"); }
   function kick(id) { emit("kick_player", { targetId: id }); }
+  function toggleReady() { emit("toggle_ready"); }
+  function setMax(n) { emit("set_max_players", { max: n }); }
 
   return (
     <div className="screen">
@@ -29,7 +33,7 @@ export default function LobbyScreen() {
           <div className="code-badge" onClick={copyCode} title="Click to copy">
             {room?.code}
           </div>
-          <div className="code-hint">{copied ? "Copied!" : "Share this code"}</div>
+          <div className="code-hint">{copied ? "Copied!" : "Tap to copy code"}</div>
         </div>
       </div>
 
@@ -41,8 +45,26 @@ export default function LobbyScreen() {
       )}
 
       <div className="player-count-note">
-        {count} player{count !== 1 ? "s" : ""} · Factions: {dist}
+        {count} / {maxPlayers} players · Factions: {count >= 5 ? dist : `Need ${5 - count} more`}
       </div>
+
+      {/* Host seat cap control */}
+      {me?.isHost && (
+        <div className="seat-cap-row">
+          <span className="seat-cap-label">Max players:</span>
+          <div className="seat-cap-controls">
+            {[5,6,7,8,9,10].map((n) => (
+              <button
+                key={n}
+                className={`btn btn-sm${maxPlayers === n ? " btn-primary" : " btn-ghost"}`}
+                onClick={() => setMax(n)}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="roster" style={{ marginBottom: 16 }}>
         {room?.players?.map((p) => (
@@ -53,7 +75,8 @@ export default function LobbyScreen() {
               {p.id === me?.id ? <span style={{ color: "var(--gold-dim)", fontSize: 11, marginLeft: 4 }}>(you)</span> : null}
             </span>
             {p.isHost && <span className="roster-host">HOST</span>}
-            {!p.connected && <span className="roster-status" style={{ color: "var(--danger)", fontSize: 11 }}>disconnected</span>}
+            {p.isReady && !p.isHost && <span className="roster-ready-badge">Ready</span>}
+            {!p.connected && <span className="roster-status" style={{ color: "var(--danger)", fontSize: 11 }}>away</span>}
             {me?.isHost && p.id !== me?.id && p.connected && (
               <button
                 className="btn btn-sm btn-ghost"
@@ -68,17 +91,35 @@ export default function LobbyScreen() {
       </div>
 
       <div className="flex-col">
-        {me?.isHost && (
+        {/* Non-host ready toggle */}
+        {!me?.isHost && (
           <button
-            className="btn btn-primary btn-lg btn-full"
-            disabled={count < 5}
-            onClick={start}
+            className={`btn btn-lg btn-full${me?.isReady ? " btn-secondary" : " btn-primary"}`}
+            onClick={toggleReady}
           >
-            {count < 5 ? `Need ${5 - count} more players` : "Begin the Session"}
+            {me?.isReady ? "✓ Ready — click to cancel" : "Mark as Ready"}
           </button>
         )}
+
+        {me?.isHost && (
+          <>
+            <div className="ready-tally">
+              {readyCount} of {count - 1} players ready
+            </div>
+            <button
+              className="btn btn-primary btn-lg btn-full"
+              disabled={count < 5}
+              onClick={start}
+            >
+              {count < 5 ? `Need ${5 - count} more players` : "Begin the Session"}
+            </button>
+          </>
+        )}
+
         {!me?.isHost && (
-          <p className="text-center text-muted">Waiting for the host to begin…</p>
+          <p className="text-center text-muted" style={{ fontSize: 13, margin: "4px 0 8px" }}>
+            Waiting for the host to begin…
+          </p>
         )}
         <button className="btn btn-ghost btn-full" onClick={leaveRoom}>Leave Room</button>
       </div>

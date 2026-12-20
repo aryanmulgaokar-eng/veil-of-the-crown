@@ -7,16 +7,16 @@ export default function ResolutionScreen() {
   const { room } = useGame();
   const log = room?.chapterLog ?? [];
   const latest = log[log.length - 1];
-  const counts = latest?.aggregateActions; // null when stall (no influence phase)
+  const counts = latest?.publicActionCounts; // null when stall (no influence phase)
   const outcome = latest?.outcome ?? "STALL";
   const crisis = room?.currentCrisis;
-  const winningPolicy = room?.winningPolicy ?? latest?.policy;
+  const winningPolicy = room?.winningPolicy ?? latest?.winningPolicy;
 
   const effort = latest?.effort;
   const totalSupport = latest?.totalSupport;
   const totalDisruption = latest?.totalDisruption;
-  const stabilityChange = latest?.stabilityChange ?? 0;
-  const discordChange = latest?.discordChange ?? 0;
+  const stabilityChange = latest?.actualStabilityChange ?? 0;
+  const discordChange = latest?.actualDiscordChange ?? 0;
 
   function deltaStr(v) {
     if (v > 0) return `+${v}`;

@@ -962,3 +962,181 @@ input::placeholder { color: var(--text-faint); }
   right: 0;
   z-index: 300;
 }
+
+/* ── Lobby: seat cap + ready ──────────────────────────────── */
+.seat-cap-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 14px;
+}
+.seat-cap-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.seat-cap-controls {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.seat-cap-controls .btn-sm {
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.roster-ready-badge {
+  font-size: 11px;
+  color: var(--success);
+  font-weight: 600;
+  background: var(--success-bg);
+  border: 1px solid var(--success);
+  border-radius: 10px;
+  padding: 1px 7px;
+}
+
+.ready-tally {
+  font-size: 13px;
+  color: var(--text-faint);
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+/* ── Mobile-first touch optimizations ────────────────────── */
+/* 44px min touch target on all interactive elements */
+button, .btn, .vote-btn, .action-card, .code-badge {
+  min-height: 44px;
+}
+.btn-sm { min-height: 36px; }
+
+/* prevent iOS zoom on input focus */
+input, textarea, select {
+  font-size: 16px !important;
+}
+.chat-input { font-size: 15px !important; }
+
+/* remove tap flash on mobile */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* vote options stack on mobile */
+.vote-options {
+  flex-wrap: wrap;
+}
+.vote-options .vote-btn {
+  min-width: 120px;
+}
+@media (max-width: 480px) {
+  .vote-options { flex-direction: column; }
+  .vote-options .vote-btn { width: 100%; }
+  .action-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.4rem; }
+  .home-title { font-size: 2.4rem; }
+  .home-crown { font-size: 44px; }
+  .outcome-winner { font-size: 2rem; }
+  .outcome-label { font-size: 1.6rem; }
+  .role-faction { font-size: 1.8rem; }
+  .role-card { padding: 24px 20px; }
+}
+
+/* extra bottom padding so fixed chat drawer never covers content */
+.screen {
+  padding-bottom: 120px;
+}
+
+/* safe-area insets for notched devices */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  .chat-drawer {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* HUD compact on small screens */
+@media (max-width: 400px) {
+  .player-hud { padding: 6px 12px; gap: 8px; }
+  .hud-faction { font-size: 11px; padding: 3px 8px; }
+  .hud-chapter { font-size: 11px; }
+}
+
+/* meters readable on small screens */
+.meter-label { min-width: 68px; font-size: 11px; }
+
+/* action cards touch-friendly */
+.action-card {
+  min-height: 80px;
+  touch-action: manipulation;
+}
+
+/* GameOver scrollable on mobile */
+.screen .chapter-log-item {
+  word-break: break-word;
+}
+
+/* evidence board (collapsible history panel) */
+.evidence-board {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.evidence-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  color: var(--text-muted);
+  gap: 8px;
+}
+.evidence-header:hover { color: var(--text); }
+.evidence-title {
+  font-family: 'Crimson Text', serif;
+  font-size: 1rem;
+  color: var(--gold-dim);
+}
+.evidence-body {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--border);
+  max-height: 320px;
+  overflow-y: auto;
+}
+.evidence-body.open { display: flex; }
+.evidence-chapter {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.evidence-ch-title {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.evidence-row {
+  color: var(--text-muted);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.evidence-vote-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.evidence-vote-chip {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1px 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}

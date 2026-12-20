@@ -87,17 +87,17 @@ export default function GameOverScreen() {
                 </div>
                 <div className="log-row">
                   <span className={`log-tag log-tag--${entry.outcome.toLowerCase()}`}>{entry.outcome}</span>
-                  {entry.policy ? <span>Policy {entry.policy}</span> : <span>No policy</span>}
+                  {entry.winningPolicy ? <span>Policy {entry.winningPolicy}</span> : <span>No policy</span>}
                   <span style={{ marginLeft: "auto", color: "var(--gold)", fontSize: 12 }}>
-                    Stab {deltaStr(entry.stabilityChange)} / Disc {deltaStr(entry.discordChange)}
+                    Stab {deltaStr(entry.actualStabilityChange ?? 0)} / Disc {deltaStr(entry.actualDiscordChange ?? 0)}
                   </span>
                 </div>
-                {entry.aggregateActions && (
+                {entry.publicActionCounts && (
                   <div className="action-breakdown" style={{ marginTop: 6 }}>
-                    <span className="action-chip">⬆ {entry.aggregateActions.SUPPORT}</span>
-                    <span className="action-chip">⚡ {entry.aggregateActions.SURGE}</span>
-                    <span className="action-chip">◦ {entry.aggregateActions.RESERVE}</span>
-                    <span className="action-chip" style={{ color: "var(--agent)" }}>⬇ {entry.aggregateActions.UNDERMINE}</span>
+                    <span className="action-chip">⬆ {entry.publicActionCounts.SUPPORT}</span>
+                    <span className="action-chip">⚡ {entry.publicActionCounts.SURGE}</span>
+                    <span className="action-chip">◦ {entry.publicActionCounts.RESERVE}</span>
+                    <span className="action-chip" style={{ color: "var(--agent)" }}>⬇ {entry.publicActionCounts.UNDERMINE}</span>
                     <span className="action-chip">Effort: {entry.effort}</span>
                   </div>
                 )}
