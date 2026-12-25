@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { GameProvider, useGame } from "./GameContext";
 import PlayerHUD from "./components/PlayerHUD";
+import CookieBanner from "./components/CookieBanner";
+import PrivacyModal from "./components/PrivacyModal";
 import HomeScreen from "./screens/HomeScreen";
 import LobbyScreen from "./screens/LobbyScreen";
 import RoleRevealScreen from "./screens/RoleRevealScreen";
@@ -34,12 +36,15 @@ function Router() {
 }
 
 export default function App() {
+  const [showPrivacy, setShowPrivacy] = useState(false);
   return (
     <GameProvider>
       <div className="app-wrap">
         <ConnBanner />
         <PlayerHUD />
         <Router />
+        <CookieBanner onShowPrivacy={() => setShowPrivacy(true)} />
+        {showPrivacy && <PrivacyModal onClose={() => setShowPrivacy(false)} />}
       </div>
     </GameProvider>
   );

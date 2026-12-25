@@ -1,0 +1,6 @@
+export const AD_CLIENT = "ca-pub-9132242590635281";
+
+export const AD_SLOTS = {
+  HOME_BOTTOM:    "REPLACE_WITH_SLOT_ID",
+  RESULTS_BOTTOM: "REPLACE_WITH_SLOT_ID",
+};

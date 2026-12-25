@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { useGame } from "../GameContext";
+import PrivacyModal from "../components/PrivacyModal";
+import TermsModal from "../components/TermsModal";
 
 function HowToPlayModal({ onClose }) {
   return (
@@ -90,6 +92,8 @@ export default function HomeScreen() {
   const [emoji, setEmoji] = useState("🎭");
   const [code, setCode] = useState("");
   const [showHow, setShowHow] = useState(false);
+  const [showPrivacy, setShowPrivacy] = useState(false);
+  const [showTerms, setShowTerms] = useState(false);
 
   const EMOJIS = ["🎭","🦅","🐺","🦁","🐉","⚔️","🛡️","🌙","🌿","🔱","🌊","🗡️"];
 
@@ -246,9 +250,16 @@ export default function HomeScreen() {
         </a>
 
         <p className="home-footer-copy">© 2026 Veil of the Crown · A game of political intrigue</p>
+        <p className="home-footer-legal">
+          <button className="footer-link" onClick={() => setShowPrivacy(true)}>Privacy Policy</button>
+          {" · "}
+          <button className="footer-link" onClick={() => setShowTerms(true)}>Terms of Service</button>
+        </p>
       </div>
 
       {showHow && <HowToPlayModal onClose={() => setShowHow(false)} />}
+      {showPrivacy && <PrivacyModal onClose={() => setShowPrivacy(false)} />}
+      {showTerms && <TermsModal onClose={() => setShowTerms(false)} />}
     </div>
   );
 }
