@@ -48,7 +48,7 @@ app.post("/create-checkout-session", async (req, res) => {
   try {
     const stripe = require("stripe")(stripeKey);
     const token = createPendingToken();
-    const origin = isProd ? "https://crownzy.io" : `http://localhost:${PORT}`;
+    const origin = process.env.SITE_URL || req.get("origin") || (isProd ? "https://crownzy.io" : `http://localhost:${PORT}`);
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       payment_method_types: ["card"],

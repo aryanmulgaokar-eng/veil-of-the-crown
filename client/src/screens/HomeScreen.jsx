@@ -3,6 +3,8 @@ import { useGame } from "../GameContext";
 import PrivacyModal from "../components/PrivacyModal";
 import TermsModal from "../components/TermsModal";
 import SubscribeButton from "../components/SubscribeButton";
+import AdBanner from "../components/AdBanner";
+import { AD_SLOTS } from "../adConfig";
 
 function HowToPlayModal({ onClose }) {
   return (
@@ -244,6 +246,8 @@ export default function HomeScreen() {
           </div>
         </div>
       )}
+
+      <AdBanner slot={AD_SLOTS.HOME_BOTTOM} style={{ marginTop: 16, marginBottom: 8 }} />
 
       {/* Social + Merch footer */}
       <div className="home-footer">

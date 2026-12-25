@@ -12,11 +12,11 @@ export default function LobbyScreen() {
   const [copied, setCopied] = useState(false);
 
   const count = room?.players?.filter((p) => p.connected).length ?? 0;
+  const maxPlayers = room?.maxPlayers ?? 10;
+  const preset = room?.preset ?? "FIRST_COUNCIL";
   const isShadow = preset === "SHADOW_COURT";
   const distMap = isShadow ? SHADOW_DIST : FACTION_DIST;
   const dist = distMap[count] ?? (count < 5 ? `Need ${5 - count} more` : "Full");
-  const maxPlayers = room?.maxPlayers ?? 10;
-  const preset = room?.preset ?? "FIRST_COUNCIL";
   // Readiness: derived from eligible (non-host) connected seats only
   const nonHostPlayers = room?.players?.filter((p) => !p.isHost && p.connected) ?? [];
   const readyCount = nonHostPlayers.filter((p) => p.isReady).length;
