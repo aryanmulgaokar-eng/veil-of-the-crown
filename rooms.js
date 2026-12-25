@@ -38,6 +38,7 @@ function makePlayer(name, emoji, socketId) {
     accusationLocked: false,
     reconnectToken: crypto.randomBytes(16).toString("hex"),
     number: 0,
+    isPro: false,
   };
 }
 
@@ -120,9 +121,15 @@ function getCrisisById(id) {
   return CRISES.find((c) => c.id === id) ?? null;
 }
 
+function getShadowCourtDist(n) {
+  const base = FACTION_COUNTS[n] ?? FACTION_COUNTS[5];
+  return { GUARDIAN: Math.max(1, base.GUARDIAN - 1), AGENT: base.AGENT + 1 };
+}
+
 function assignFactions(room) {
   const n = room.players.filter((p) => p.connected).length;
-  const dist = FACTION_COUNTS[n] ?? FACTION_COUNTS[5];
+  const preset = PRESETS[room.preset] ?? PRESETS.FIRST_COUNCIL;
+  const dist = preset.extraAgent ? getShadowCourtDist(n) : (FACTION_COUNTS[n] ?? FACTION_COUNTS[5]);
   const factionList = [
     ...Array(dist.GUARDIAN).fill(FACTIONS.GUARDIAN),
     ...Array(dist.AGENT).fill(FACTIONS.AGENT),
@@ -136,7 +143,6 @@ function assignFactions(room) {
   });
 
   // Apply special roles for SECRETS_OF_THE_ARCHIVE preset
-  const preset = PRESETS[room.preset] ?? PRESETS.FIRST_COUNCIL;
   if (preset.specialRoles.includes("ARCHIVIST")) {
     const guardians = room.players.filter((p) => p.faction === FACTIONS.GUARDIAN);
     if (guardians.length > 0) {

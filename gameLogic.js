@@ -191,6 +191,7 @@ function sanitizeRoomForPlayer(room, playerId) {
     connected: p.connected,
     isHost: p.isHost,
     isReady: p.isReady,
+    isPro: p.isPro ?? false,
     promise: [PHASES.DEBATE, PHASES.POLICY_VOTE, PHASES.INFLUENCE, PHASES.RESOLUTION, PHASES.FINAL_DEBATE, PHASES.ACCUSATION, PHASES.ENDED].includes(room.phase) ? p.promise : "NONE",
     voteLocked: p.voteLocked,
     actionLocked: p.actionLocked,
@@ -239,6 +240,7 @@ function sanitizeRoomForPlayer(room, playerId) {
     myPromise: me?.promise ?? "NONE",
     myAccusation: me?.accusation ?? null,
     myReconnectToken: me?.reconnectToken ?? null,
+    myIsPro: me?.isPro ?? false,
     agentTeammates,
   };
 }

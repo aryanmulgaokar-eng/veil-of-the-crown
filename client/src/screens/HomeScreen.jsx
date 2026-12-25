@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useGame } from "../GameContext";
 import PrivacyModal from "../components/PrivacyModal";
 import TermsModal from "../components/TermsModal";
+import SubscribeButton from "../components/SubscribeButton";
 
 function HowToPlayModal({ onClose }) {
   return (
@@ -36,10 +37,14 @@ function HowToPlayModal({ onClose }) {
           You start with 4 tokens. SUPPORT costs 1, SURGE costs 2, UNDERMINE costs 1, RESERVE is free.
           You gain 1 token after chapters 1–3.
         </p>
-        <h3>Special Roles (Secrets of the Archive)</h3>
+        <h3>Special Roles (Secrets of the Archive) 👑 Pro</h3>
         <p>
           <strong style={{ color: "var(--guardian)" }}>Archivist</strong> — A Guardian who starts with 5 tokens.<br />
           <strong style={{ color: "var(--agent)" }}>Whisperer</strong> — An Agent whose UNDERMINE costs 0 tokens.
+        </p>
+        <h3>Shadow Court 👑 Pro</h3>
+        <p>
+          An extra Veiled Agent lurks in the council. The faction split shifts — Guardians are outnumbered. Trust no one.
         </p>
         <h3>The Final Council</h3>
         <p>
@@ -86,7 +91,7 @@ function ShopIcon() {
 }
 
 export default function HomeScreen() {
-  const { emit, errorMsg, setErrorMsg } = useGame();
+  const { emit, errorMsg, setErrorMsg, isPro, getProToken } = useGame();
   const [view, setView] = useState("home"); // 'home' | 'join' | 'create'
   const [name, setName] = useState("");
   const [emoji, setEmoji] = useState("🎭");
@@ -95,12 +100,14 @@ export default function HomeScreen() {
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
 
-  const EMOJIS = ["🎭","🦅","🐺","🦁","🐉","⚔️","🛡️","🌙","🌿","🔱","🌊","🗡️"];
+  const FREE_EMOJIS = ["🎭","🦅","🐺","🦁","🐉","⚔️","🛡️","🌙","🌿","🔱","🌊","🗡️"];
+  const PRO_EMOJIS  = ["👑","💎","🏆","✨","🌟","🃏"];
+  const EMOJIS = isPro ? [...FREE_EMOJIS, ...PRO_EMOJIS] : FREE_EMOJIS;
 
   function create() {
     const n = name.trim();
     if (!n) return setErrorMsg("Enter your name");
-    emit("create_room", { playerName: n, emoji });
+    emit("create_room", { playerName: n, emoji, proToken: getProToken() });
   }
 
   function join() {
@@ -108,7 +115,7 @@ export default function HomeScreen() {
     const c = code.trim().toUpperCase();
     if (!n) return setErrorMsg("Enter your name");
     if (!c) return setErrorMsg("Enter room code");
-    emit("join_room", { roomCode: c, playerName: n, emoji });
+    emit("join_room", { roomCode: c, playerName: n, emoji, proToken: getProToken() });
   }
 
   return (
@@ -127,7 +134,7 @@ export default function HomeScreen() {
           </svg>
         </div>
         <h1 className="home-title">Crownzy</h1>
-        <p className="home-tagline">Political intrigue. Secret influence. The final verdict.</p>
+        <p className="home-tagline">Betray your friends. Win the crown.</p>
       </div>
 
       {errorMsg && (
@@ -142,6 +149,20 @@ export default function HomeScreen() {
           <button className="btn btn-primary btn-lg btn-full" onClick={() => setView("create")}>Create Room</button>
           <button className="btn btn-secondary btn-lg btn-full" onClick={() => setView("join")}>Join Room</button>
           <button className="btn btn-ghost btn-full" onClick={() => setShowHow(true)}>How to Play</button>
+          {!isPro && (
+            <div className="pro-home-banner">
+              <p className="pro-home-title">👑 Crownzy Pro</p>
+              <p className="pro-home-desc">
+                Unlock <strong>Secrets of the Archive</strong> &amp; <strong>Shadow Court</strong> modes, plus exclusive Crown Emblems for your roster.
+              </p>
+              <SubscribeButton className="btn btn-gold btn-full" />
+            </div>
+          )}
+          {isPro && (
+            <div className="pro-home-active">
+              <span>👑 Pro Active — Crown Emblems &amp; Pro Modes Unlocked</span>
+            </div>
+          )}
         </div>
       )}
 
@@ -163,7 +184,7 @@ export default function HomeScreen() {
           <div>
             <label className="text-muted" style={{ display: "block", marginBottom: 6 }}>Choose an emblem</label>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {EMOJIS.map((e) => (
+              {FREE_EMOJIS.map((e) => (
                 <button
                   key={e}
                   className="btn"
@@ -176,6 +197,26 @@ export default function HomeScreen() {
                 >
                   {e}
                 </button>
+              ))}
+              {PRO_EMOJIS.map((e) => (
+                isPro ? (
+                  <button
+                    key={e}
+                    className="btn"
+                    style={{
+                      fontSize: 22, padding: "6px 10px",
+                      border: `2px solid ${emoji === e ? "var(--gold)" : "var(--gold-dim)"}`,
+                      background: emoji === e ? "var(--gold-faint)" : "var(--surface-raised)",
+                    }}
+                    onClick={() => setEmoji(e)}
+                  >
+                    {e}
+                  </button>
+                ) : (
+                  <span key={e} className="emblem-locked" title="Requires Crownzy Pro">
+                    {e}<span className="emblem-lock-icon">🔒</span>
+                  </span>
+                )
               ))}
             </div>
           </div>

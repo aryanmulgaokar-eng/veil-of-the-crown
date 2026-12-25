@@ -1354,3 +1354,100 @@ input, textarea, select {
   min-height: 90px;
   background: transparent;
 }
+
+/* ── Gold button ────────────────────────────────────────────── */
+.btn-gold {
+  background: var(--gold);
+  color: #0d1f1c;
+  border-color: var(--gold);
+  font-weight: 600;
+}
+.btn-gold:hover:not(:disabled) { background: #e0bc5a; border-color: #e0bc5a; }
+
+/* ── Locked preset button ───────────────────────────────────── */
+.btn-locked { opacity: 0.65; }
+
+/* ── Pro badge in roster ────────────────────────────────────── */
+.roster-pro-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+}
+
+/* ── Pro home banner ────────────────────────────────────────── */
+.pro-home-banner {
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.pro-home-title {
+  font-family: 'Crimson Text', serif;
+  font-size: 1.2rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.pro-home-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.pro-home-active {
+  font-size: 13px;
+  color: var(--gold);
+  text-align: center;
+  padding: 8px;
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  background: var(--gold-faint);
+}
+
+/* ── Pro lobby banner ───────────────────────────────────────── */
+.pro-lobby-banner {
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* ── Locked Pro emblem ──────────────────────────────────────── */
+.emblem-locked {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  border: 2px dashed var(--border);
+  background: var(--surface);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.emblem-lock-icon {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 9px;
+}

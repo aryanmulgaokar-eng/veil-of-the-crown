@@ -1,6 +1,7 @@
 const {
   PHASES, ACTIONS, VOTES, PHASE_DURATIONS, GRACE_MS, CHAPTERS,
 } = require("./constants");
+const { isProToken } = require("./proStore");
 const {
   createRoom, addPlayer, findPlayerByReconnectToken, remapPlayerId,
   isNameTaken, getRoom, removeRoom, selectCrises, assignFactions,
@@ -180,16 +181,18 @@ function endGame(io, room, winner) {
 module.exports = function registerHandlers(io) {
   io.on("connection", (socket) => {
 
-    socket.on("create_room", ({ playerName, emoji } = {}) => {
+    socket.on("create_room", ({ playerName, emoji, proToken } = {}) => {
       const name = (playerName || "").trim();
       if (!name) return socket.emit("error", { message: "Name required" });
       const room = createRoom(name, emoji, socket.id);
+      const host = room.players.find((p) => p.id === socket.id);
+      if (host) host.isPro = isProToken(proToken);
       socket.join(room.code);
       socket.data.roomCode = room.code;
       broadcastRoomUpdate(io, room);
     });
 
-    socket.on("join_room", ({ roomCode, playerName, emoji, reconnectToken } = {}) => {
+    socket.on("join_room", ({ roomCode, playerName, emoji, reconnectToken, proToken } = {}) => {
       const code = (roomCode || "").trim().toUpperCase();
       const name = (playerName || "").trim();
       if (!code || !name) return socket.emit("error", { message: "Room code and name required" });
@@ -220,7 +223,8 @@ module.exports = function registerHandlers(io) {
       if (room.players.length >= (room.maxPlayers || 10)) return socket.emit("error", { message: "Room is full" });
       if (isNameTaken(room, name)) return socket.emit("error", { message: "Name already taken" });
 
-      addPlayer(room, name, emoji, socket.id);
+      const newPlayer = addPlayer(room, name, emoji, socket.id);
+      newPlayer.isPro = isProToken(proToken);
       socket.join(room.code);
       socket.data.roomCode = room.code;
       broadcastRoomUpdate(io, room);
@@ -260,8 +264,12 @@ module.exports = function registerHandlers(io) {
       if (!room) return;
       const me = room.players.find((p) => p.id === socket.id);
       if (!me?.isHost || room.phase !== PHASES.LOBBY) return;
-      const valid = ["FIRST_COUNCIL", "SECRETS_OF_THE_ARCHIVE"];
+      const valid = ["FIRST_COUNCIL", "SECRETS_OF_THE_ARCHIVE", "SHADOW_COURT"];
       if (!valid.includes(preset)) return;
+      const PRO_PRESETS = ["SECRETS_OF_THE_ARCHIVE", "SHADOW_COURT"];
+      if (PRO_PRESETS.includes(preset) && !me.isPro) {
+        return socket.emit("error", { message: "This mode requires Crownzy Pro." });
+      }
       if (preset === "SECRETS_OF_THE_ARCHIVE") {
         const connected = room.players.filter((p) => p.connected).length;
         if (connected < 6) return socket.emit("error", { message: "Secrets of the Archive requires 6+ players" });

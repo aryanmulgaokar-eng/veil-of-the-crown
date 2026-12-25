@@ -2,6 +2,8 @@ import React from "react";
 import { useGame } from "../GameContext";
 import MeterBars from "../components/MeterBars";
 import { ROLES } from "../roles";
+import AdBanner from "../components/AdBanner";
+import { AD_SLOTS } from "../adConfig";
 
 export default function GameOverScreen() {
   const { room, me, emit } = useGame();
@@ -140,6 +142,8 @@ export default function GameOverScreen() {
           </div>
         </>
       )}
+
+      <AdBanner slot={AD_SLOTS.RESULTS_BOTTOM} style={{ marginBottom: 16 }} />
 
       <div className="flex-col">
         {me?.isHost && (

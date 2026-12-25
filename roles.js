@@ -55,12 +55,22 @@ const PRESETS = {
     name: "First Council",
     description: "The classic game. Standard roles — Council Members vs Veiled Agents.",
     specialRoles: [],
+    isPro: false,
   },
   SECRETS_OF_THE_ARCHIVE: {
     id: "SECRETS_OF_THE_ARCHIVE",
     name: "Secrets of the Archive",
-    description: "Advanced. One Guardian becomes the Archivist (+1 starting token). One Agent becomes the Whisperer (UNDERMINE costs 0).",
+    description: "Pro. One Guardian becomes the Archivist (+1 starting token). One Agent becomes the Whisperer (UNDERMINE costs 0).",
     specialRoles: ["ARCHIVIST", "WHISPERER"],
+    isPro: true,
+  },
+  SHADOW_COURT: {
+    id: "SHADOW_COURT",
+    name: "Shadow Court",
+    description: "Pro. One extra Veiled Agent lurks among the council. Trust no one.",
+    specialRoles: [],
+    extraAgent: true,
+    isPro: true,
   },
 };
 

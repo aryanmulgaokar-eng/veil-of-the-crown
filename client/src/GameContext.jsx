@@ -22,6 +22,28 @@ export function GameProvider({ children }) {
   const [myId, setMyId] = useState(null);
   const [errorMsg, setErrorMsg] = useState(null);
   const [connected, setConnected] = useState(false);
+  const [isPro, setIsPro] = useState(false);
+
+  // Pro token: pick up from redirect URL, then verify
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlToken = params.get("proToken");
+    if (urlToken) {
+      try { localStorage.setItem("crownzy_pro_token", urlToken); } catch {}
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+    const token = (() => { try { return localStorage.getItem("crownzy_pro_token"); } catch { return null; } })();
+    if (token) {
+      fetch(`/verify-pro?token=${token}`)
+        .then((r) => r.json())
+        .then((d) => setIsPro(!!d.isPro))
+        .catch(() => {});
+    }
+  }, []);
+
+  function getProToken() {
+    try { return localStorage.getItem("crownzy_pro_token") ?? undefined; } catch { return undefined; }
+  }
 
   useEffect(() => {
     socket.connect();
@@ -111,7 +133,7 @@ export function GameProvider({ children }) {
   }, []);
 
   return (
-    <GameContext.Provider value={{ room, me, myId, errorMsg, setErrorMsg, connected, emit, leaveRoom }}>
+    <GameContext.Provider value={{ room, me, myId, errorMsg, setErrorMsg, connected, emit, leaveRoom, isPro, getProToken }}>
       {children}
     </GameContext.Provider>
   );

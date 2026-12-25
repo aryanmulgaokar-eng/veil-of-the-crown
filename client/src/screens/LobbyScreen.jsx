@@ -2,15 +2,19 @@ import React, { useState } from "react";
 import { useGame } from "../GameContext";
 import ChatDrawer from "../components/ChatDrawer";
 import { PRESETS } from "../roles";
+import SubscribeButton from "../components/SubscribeButton";
 
 const FACTION_DIST = {5:"4G / 1A", 6:"4G / 2A", 7:"5G / 2A", 8:"6G / 2A", 9:"6G / 3A", 10:"7G / 3A"};
+const SHADOW_DIST  = {5:"3G / 2A", 6:"3G / 3A", 7:"4G / 3A", 8:"5G / 3A", 9:"5G / 4A", 10:"6G / 4A"};
 
 export default function LobbyScreen() {
-  const { room, me, emit, leaveRoom, errorMsg, setErrorMsg } = useGame();
+  const { room, me, emit, leaveRoom, errorMsg, setErrorMsg, isPro } = useGame();
   const [copied, setCopied] = useState(false);
 
   const count = room?.players?.filter((p) => p.connected).length ?? 0;
-  const dist = FACTION_DIST[count] ?? (count < 5 ? `Need ${5 - count} more` : "Full");
+  const isShadow = preset === "SHADOW_COURT";
+  const distMap = isShadow ? SHADOW_DIST : FACTION_DIST;
+  const dist = distMap[count] ?? (count < 5 ? `Need ${5 - count} more` : "Full");
   const maxPlayers = room?.maxPlayers ?? 10;
   const preset = room?.preset ?? "FIRST_COUNCIL";
   // Readiness: derived from eligible (non-host) connected seats only
@@ -90,15 +94,16 @@ export default function LobbyScreen() {
             <div className="preset-controls">
               {Object.values(PRESETS).map((p) => {
                 const needsSix = p.id === "SECRETS_OF_THE_ARCHIVE" && count < 6;
+                const locked = p.isPro && !me?.isPro;
                 return (
                   <button
                     key={p.id}
-                    className={`btn btn-sm preset-btn${preset === p.id ? " btn-primary" : " btn-ghost"}`}
+                    className={`btn btn-sm preset-btn${preset === p.id ? " btn-primary" : " btn-ghost"}${locked ? " btn-locked" : ""}`}
                     onClick={() => setPreset(p.id)}
                     disabled={needsSix}
-                    title={needsSix ? "Requires 6+ players" : p.description}
+                    title={locked ? "Requires Crownzy Pro" : needsSix ? "Requires 6+ players" : p.description}
                   >
-                    {p.name}
+                    {locked && "🔒 "}{p.name}
                   </button>
                 );
               })}
@@ -107,6 +112,19 @@ export default function LobbyScreen() {
           {preset === "SECRETS_OF_THE_ARCHIVE" && (
             <div className="preset-hint">
               ✦ One Guardian becomes the <strong>Archivist</strong> (+1 token) · One Agent becomes the <strong>Whisperer</strong> (free Undermine)
+            </div>
+          )}
+          {preset === "SHADOW_COURT" && (
+            <div className="preset-hint" style={{ borderColor: "var(--agent)", color: "var(--agent)", background: "var(--agent-bg)" }}>
+              🕵️ An extra Veiled Agent lurks in the council — faction split shifts, paranoia intensifies
+            </div>
+          )}
+          {!me?.isPro && (
+            <div className="pro-lobby-banner">
+              <p>
+                <strong>👑 Crownzy Pro</strong> — Unlock <strong>Secrets of the Archive</strong> &amp; <strong>Shadow Court</strong> modes, plus exclusive Crown Emblems.
+              </p>
+              <SubscribeButton className="btn btn-gold btn-sm" />
             </div>
           )}
         </>
@@ -126,6 +144,7 @@ export default function LobbyScreen() {
               {p.id === me?.id ? <span style={{ color: "var(--gold-dim)", fontSize: 11, marginLeft: 4 }}>(you)</span> : null}
             </span>
             {p.isHost && <span className="roster-host">HOST</span>}
+            {p.isPro && <span className="roster-pro-badge">PRO</span>}
             {p.isReady && !p.isHost && <span className="roster-ready-badge">Ready</span>}
             {!p.connected && <span className="roster-status" style={{ color: "var(--danger)", fontSize: 11 }}>away</span>}
             {me?.isHost && p.id !== me?.id && p.connected && (
