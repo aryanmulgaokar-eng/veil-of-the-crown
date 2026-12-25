@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-const KEY = "veil_cookies_accepted";
+const KEY = "crownzy_cookies_accepted";
 
 export default function CookieBanner({ onShowPrivacy }) {
   const [visible, setVisible] = useState(false);

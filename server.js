@@ -22,9 +22,9 @@ if (isProd) {
     res.sendFile(path.join(clientDist, "index.html"));
   });
 } else {
-  app.get("/", (req, res) => res.send("Veil of the Crown dev server running"));
+  app.get("/", (req, res) => res.send("Crownzy dev server running"));
 }
 
 server.listen(PORT, () => {
-  console.log(`Veil of the Crown listening on :${PORT}`);
+  console.log(`Crownzy listening on :${PORT}`);
 });

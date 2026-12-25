@@ -9,7 +9,7 @@ export default function TermsModal({ onClose }) {
 
         <h3>Use of the Game</h3>
         <p>
-          Veil of the Crown is a free multiplayer game. By playing, you agree not to abuse,
+          Crownzy is a free multiplayer game. By playing, you agree not to abuse,
           cheat, harass other players, or attempt to disrupt the service.
         </p>
 
@@ -21,7 +21,7 @@ export default function TermsModal({ onClose }) {
 
         <h3>Intellectual Property</h3>
         <p>
-          All game content, design, and code are owned by Veil of the Crown. You may not
+          All game content, design, and code are owned by Crownzy. You may not
           reproduce, distribute, or create derivative works without written permission.
         </p>
 
@@ -38,7 +38,7 @@ export default function TermsModal({ onClose }) {
         </p>
 
         <h3>Contact</h3>
-        <p>Questions? Email us at support@veilofthecrown.io</p>
+        <p>Questions? Email us at support@crownzy.io</p>
 
         <button className="btn btn-primary mt-16" onClick={onClose}>Close</button>
       </div>

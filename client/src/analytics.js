@@ -1,4 +1,4 @@
-// Google Analytics 4 — Veil of the Crown
+// Google Analytics 4 — Crownzy
 // Set VITE_GA_MEASUREMENT_ID in your Render environment (or .env.local).
 // Never commit a real Measurement ID to source control.
 const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;

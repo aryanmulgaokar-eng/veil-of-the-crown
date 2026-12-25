@@ -9,7 +9,7 @@ export default function PrivacyModal({ onClose }) {
 
         <h3>Information We Collect</h3>
         <p>
-          Veil of the Crown does not require account creation. We collect anonymous usage data
+          Crownzy does not require account creation. We collect anonymous usage data
           through Google Analytics 4 (GA4) to understand how players use the game, including
           pages visited and session duration.
         </p>
@@ -43,7 +43,7 @@ export default function PrivacyModal({ onClose }) {
         </p>
 
         <h3>Contact</h3>
-        <p>Questions? Email us at support@veilofthecrown.io</p>
+        <p>Questions? Email us at support@crownzy.io</p>
 
         <button className="btn btn-primary mt-16" onClick={onClose}>Close</button>
       </div>

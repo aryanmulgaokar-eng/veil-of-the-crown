@@ -126,7 +126,7 @@ export default function HomeScreen() {
             <path d="M18 56 Q36 64 54 56" stroke="#2a4a42" fill="none" strokeWidth="1.5"/>
           </svg>
         </div>
-        <h1 className="home-title">Veil of the Crown</h1>
+        <h1 className="home-title">Crownzy</h1>
         <p className="home-tagline">Political intrigue. Secret influence. The final verdict.</p>
       </div>
 
@@ -208,7 +208,7 @@ export default function HomeScreen() {
       <div className="home-footer">
         <div className="home-social">
           <a
-            href="https://discord.gg/veilofthecrown"
+            href="https://discord.gg/crownzy"
             target="_blank"
             rel="noopener noreferrer"
             className="social-link social-link--discord"
@@ -218,7 +218,7 @@ export default function HomeScreen() {
             <span>Discord</span>
           </a>
           <a
-            href="https://x.com/veilofthecrown"
+            href="https://x.com/crownzy"
             target="_blank"
             rel="noopener noreferrer"
             className="social-link social-link--x"
@@ -228,7 +228,7 @@ export default function HomeScreen() {
             <span>X</span>
           </a>
           <a
-            href="https://instagram.com/veilofthecrown"
+            href="https://instagram.com/crownzy"
             target="_blank"
             rel="noopener noreferrer"
             className="social-link social-link--instagram"
@@ -240,7 +240,7 @@ export default function HomeScreen() {
         </div>
 
         <a
-          href="https://veilofthecrown.myshopify.com"
+          href="https://crownzy.myshopify.com"
           target="_blank"
           rel="noopener noreferrer"
           className="merch-btn"
@@ -249,7 +249,7 @@ export default function HomeScreen() {
           <span>Official Merch</span>
         </a>
 
-        <p className="home-footer-copy">© 2026 Veil of the Crown · A game of political intrigue</p>
+        <p className="home-footer-copy">© 2026 Crownzy · A game of political intrigue</p>
         <p className="home-footer-legal">
           <button className="footer-link" onClick={() => setShowPrivacy(true)}>Privacy Policy</button>
           {" · "}
