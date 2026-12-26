@@ -24,14 +24,31 @@ export function GameProvider({ children }) {
   const [connected, setConnected] = useState(false);
   const [isPro, setIsPro] = useState(false);
 
-  // Pro token: pick up from redirect URL, then verify
+  // Pro: pick up Stripe session ID from redirect, or verify cached token
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const urlToken = params.get("proToken");
-    if (urlToken) {
-      try { localStorage.setItem("crownzy_pro_token", urlToken); } catch {}
+    const sessionId = params.get("session");
+
+    if (sessionId) {
+      // Fresh redirect from Stripe — verify payment and receive a token
       window.history.replaceState({}, "", window.location.pathname);
+      fetch("/verify-pro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId }),
+      })
+        .then((r) => r.json())
+        .then((d) => {
+          if (d.isPro && d.token) {
+            try { localStorage.setItem("crownzy_pro_token", d.token); } catch {}
+            setIsPro(true);
+          }
+        })
+        .catch(() => {});
+      return;
     }
+
+    // Subsequent visits: verify the cached token
     const token = (() => { try { return localStorage.getItem("crownzy_pro_token"); } catch { return null; } })();
     if (token) {
       fetch(`/verify-pro?token=${token}`)
