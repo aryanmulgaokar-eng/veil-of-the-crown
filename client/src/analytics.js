@@ -17,5 +17,5 @@ export function initAnalytics() {
 
 export function trackEvent(name, params = {}) {
   if (typeof window.gtag !== "function") return;
-  window.gtag("event", name, { app_name: "veil_of_the_crown", ...params });
+  window.gtag("event", name, { app_name: "crownzy", ...params });
 }
