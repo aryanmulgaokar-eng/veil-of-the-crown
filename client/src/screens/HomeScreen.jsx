@@ -287,8 +287,8 @@ function CourtArt() {
         <ellipse cx="35" cy="30" rx="30" ry="10" fill="white" opacity="0" className="cz-crown-gleam"/>
       </g>
 
-      {/* Left councillor */}
-      <g transform="translate(44, 285)">
+      {/* Left councillor — slow sway via CSS */}
+      <g className="cz-councillor-left" transform="translate(44, 285)" style={{ transformOrigin: '74px 285px' }}>
         <ellipse cx="30" cy="52" rx="18" ry="22" fill="#0d1e1a"/>
         <path d="M12 48 Q30 30 48 48" fill="#102B2B"/>
         <path d="M14 55 Q30 42 46 55" stroke="#182e28" strokeWidth="1" fill="none"/>
@@ -301,8 +301,8 @@ function CourtArt() {
         <circle cx="25" cy="55" r="1" fill="#EAC46A" opacity="0.4"/>
       </g>
 
-      {/* Right councillor */}
-      <g transform="translate(296, 278)">
+      {/* Right councillor — slow sway via CSS (staggered) */}
+      <g className="cz-councillor-right" transform="translate(296, 278)" style={{ transformOrigin: '326px 278px' }}>
         <ellipse cx="30" cy="58" rx="18" ry="24" fill="#0d1e1a"/>
         <path d="M12 54 Q30 34 48 54" fill="#102B2B"/>
         <path d="M14 61 Q30 48 46 61" stroke="#182e28" strokeWidth="1" fill="none"/>
@@ -349,6 +349,11 @@ function CourtArt() {
       <circle cx="345" cy="172" r="0.9" fill="#ffb060" opacity="0.5" className="cz-mote cz-mote-10"/>
       <circle cx="156" cy="230" r="1" fill="#EAC46A" opacity="0.25" className="cz-mote cz-mote-11"/>
       <circle cx="244" cy="215" r="1" fill="#EAC46A" opacity="0.2" className="cz-mote cz-mote-12"/>
+
+      {/* Floor fog / mist — slow drifting layers */}
+      <ellipse cx="200" cy="435" rx="180" ry="18" fill="#1E4D43" opacity="0.18" className="cz-fog-a" aria-hidden="true"/>
+      <ellipse cx="140" cy="448" rx="130" ry="12" fill="#132e29" opacity="0.22" className="cz-fog-b" aria-hidden="true"/>
+      <ellipse cx="280" cy="455" rx="110" ry="10" fill="#1E4D43" opacity="0.15" className="cz-fog-c" aria-hidden="true"/>
 
       {/* Vignette overlay — blends scene into page bg */}
       <rect width="400" height="520" fill="url(#cz-vignette)"/>

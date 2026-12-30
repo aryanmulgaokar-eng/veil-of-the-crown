@@ -1609,7 +1609,7 @@ input, textarea, select {
 .cz-how-link {
   background: none;
   border: none;
-  color: var(--gold-dim);
+  color: var(--gold);
   cursor: pointer;
   font-size: 14px;
   font-family: inherit;
@@ -2137,6 +2137,57 @@ input, textarea, select {
   animation-delay: 1.2s;
 }
 
+/* ── Councillor sway ──────────────────────────────────────────── */
+@keyframes cz-councillor-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25%       { transform: rotate(0.5deg); }
+  60%       { transform: rotate(-0.4deg); }
+}
+.cz-councillor-left {
+  transform-box: fill-box;
+  animation: cz-councillor-sway 15s ease-in-out infinite;
+}
+.cz-councillor-right {
+  transform-box: fill-box;
+  animation: cz-councillor-sway 18s ease-in-out infinite reverse;
+  animation-delay: 3s;
+}
+
+/* ── Floor fog drift ──────────────────────────────────────────── */
+@keyframes cz-fog-drift-a {
+  0%, 100% { transform: translateX(0px) scaleX(1); opacity: 0.18; }
+  40%       { transform: translateX(14px) scaleX(1.04); opacity: 0.22; }
+  70%       { transform: translateX(-8px) scaleX(0.97); opacity: 0.14; }
+}
+@keyframes cz-fog-drift-b {
+  0%, 100% { transform: translateX(0px) scaleX(1); opacity: 0.22; }
+  35%       { transform: translateX(-10px) scaleX(0.96); opacity: 0.15; }
+  70%       { transform: translateX(12px) scaleX(1.03); opacity: 0.2; }
+}
+@keyframes cz-fog-drift-c {
+  0%, 100% { transform: translateX(0px) scaleX(1); opacity: 0.15; }
+  50%       { transform: translateX(16px) scaleX(1.05); opacity: 0.1; }
+}
+.cz-fog-a { animation: cz-fog-drift-a 22s ease-in-out infinite; }
+.cz-fog-b { animation: cz-fog-drift-b 17s ease-in-out infinite; animation-delay: 4s; }
+.cz-fog-c { animation: cz-fog-drift-c 25s ease-in-out infinite; animation-delay: 9s; }
+
+/* ── Mode card hover gleam ────────────────────────────────────── */
+.cz-mode-card {
+  position: relative;
+  overflow: hidden;
+}
+.cz-mode-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0) 40%, rgba(201,168,76,0.07) 60%, rgba(201,168,76,0) 80%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.cz-mode-card:hover:not(.cz-mode-locked)::after { opacity: 1; }
+
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .cz-hero-inner { padding: 56px 32px; gap: 36px; }
@@ -2182,11 +2233,17 @@ input, textarea, select {
   .cz-mote,
   .cz-banner-left,
   .cz-banner-right,
+  .cz-councillor-left,
+  .cz-councillor-right,
+  .cz-fog-a,
+  .cz-fog-b,
+  .cz-fog-c,
   .cz-mode-card,
   .cz-modal-box { animation: none !important; transition: none !important; }
   .cz-btn-primary:hover,
   .cz-btn-secondary:hover,
   .cz-mode-card:hover { transform: none !important; }
+  .cz-mode-card::after { display: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
