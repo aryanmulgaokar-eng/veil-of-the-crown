@@ -2072,6 +2072,186 @@ input, textarea, select {
 }
 .cz-footer-btn:hover { color: var(--text-muted); }
 
+/* ── Crownzy Merch screen ─────────────────────────────────────── */
+.cz-merch-page {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.cz-merch-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 48px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.cz-merch-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.cz-merch-hero-crown { line-height: 1; }
+
+.cz-merch-hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.cz-merch-hero-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.cz-merch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.cz-merch-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.cz-merch-card:hover {
+  border-color: var(--gold-dim);
+  transform: translateY(-3px);
+}
+
+.cz-merch-preview {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.cz-merch-preview-glyph {
+  font-size: 40px;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px currentColor);
+  position: relative;
+  z-index: 1;
+}
+
+.cz-merch-preview-wordmark {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  opacity: 0.8;
+  position: relative;
+  z-index: 1;
+}
+
+.cz-merch-preview-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cz-merch-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 12px 16px;
+  text-align: center;
+}
+
+.cz-merch-item-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.cz-merch-item-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.cz-merch-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+.cz-merch-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--gold-faint) 100%);
+  text-align: center;
+}
+
+.cz-merch-cta-text {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.cz-merch-shop-btn {
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.cz-merch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--gold-dim);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 0;
+  transition: color 0.15s;
+}
+.cz-merch-link:hover { color: var(--gold); }
+
+@media (max-width: 700px) {
+  .cz-merch-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cz-merch-inner { padding: 32px 24px 60px; gap: 32px; }
+}
+@media (max-width: 420px) {
+  .cz-merch-grid { grid-template-columns: 1fr; }
+}
+
 /* ── Flame animation ──────────────────────────────────────────── */
 @keyframes cz-torch-flicker {
   0%, 100% { opacity: 0.9;  transform: scaleX(1)    scaleY(1);    }

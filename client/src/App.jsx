@@ -4,6 +4,7 @@ import PlayerHUD from "./components/PlayerHUD";
 import CookieBanner from "./components/CookieBanner";
 import PrivacyModal from "./components/PrivacyModal";
 import HomeScreen from "./screens/HomeScreen";
+import MerchScreen from "./screens/MerchScreen";
 import LobbyScreen from "./screens/LobbyScreen";
 import RoleRevealScreen from "./screens/RoleRevealScreen";
 import CrisisScreen from "./screens/CrisisScreen";
@@ -14,11 +15,11 @@ import FinalDebateScreen from "./screens/FinalDebateScreen";
 import AccusationScreen from "./screens/AccusationScreen";
 import GameOverScreen from "./screens/GameOverScreen";
 
-function Router() {
+function Router({ onMerch }) {
   const { room, connected } = useGame();
   const phase = room?.phase;
 
-  if (!room) return <HomeScreen />;
+  if (!room) return <HomeScreen onMerch={onMerch} />;
 
   switch (phase) {
     case "LOBBY":        return <LobbyScreen />;
@@ -37,14 +38,21 @@ function Router() {
 
 export default function App() {
   const [showPrivacy, setShowPrivacy] = useState(false);
+  const [showMerch, setShowMerch] = useState(false);
   return (
     <GameProvider>
       <div className="app-wrap">
         <ConnBanner />
-        <PlayerHUD />
-        <Router />
-        <CookieBanner onShowPrivacy={() => setShowPrivacy(true)} />
-        {showPrivacy && <PrivacyModal onClose={() => setShowPrivacy(false)} />}
+        {showMerch ? (
+          <MerchScreen onBack={() => setShowMerch(false)} />
+        ) : (
+          <>
+            <PlayerHUD />
+            <Router onMerch={() => setShowMerch(true)} />
+            <CookieBanner onShowPrivacy={() => setShowPrivacy(true)} />
+            {showPrivacy && <PrivacyModal onClose={() => setShowPrivacy(false)} />}
+          </>
+        )}
       </div>
     </GameProvider>
   );

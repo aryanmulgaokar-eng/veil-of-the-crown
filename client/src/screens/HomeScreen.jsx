@@ -419,7 +419,7 @@ function ShadowMaskIcon() {
   );
 }
 
-export default function HomeScreen() {
+export default function HomeScreen({ onMerch }) {
   const { emit, errorMsg, setErrorMsg, isPro, getProToken } = useGame();
   const [view, setView] = useState("home"); // 'home' | 'join' | 'create'
   const [name, setName] = useState("");
@@ -687,9 +687,9 @@ export default function HomeScreen() {
             </a>
           </div>
 
-          <a href="https://crownzy.myshopify.com" target="_blank" rel="noopener noreferrer" className="cz-merch-link">
+          <button type="button" className="cz-merch-link" onClick={onMerch}>
             <ShopIcon /><span>Official Merch</span>
-          </a>
+          </button>
 
           <p className="cz-footer-copy">© 2026 Crownzy · A game of political intrigue</p>
           <p className="cz-footer-legal">
