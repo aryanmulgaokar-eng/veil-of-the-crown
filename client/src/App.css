@@ -2165,3 +2165,134 @@ input, textarea, select {
   .cz-btn-secondary:hover,
   .cz-mode-card:hover { transform: none !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Crownzy Global Game Theme — Playfair Display + Atmosphere
+   Applied to ALL in-game screens, not just the homepage.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Typography upgrade across all screens ────────────────────── */
+h1, h2, h3,
+.phase-chapter,
+.crisis-name,
+.policy-title,
+.code-badge { font-family: 'Playfair Display', Georgia, serif; }
+
+.phase-chapter { font-style: italic; color: var(--gold); }
+.crisis-name { font-size: 1.6rem; }
+
+/* ── Atmospheric body background ──────────────────────────────── */
+body {
+  background:
+    radial-gradient(ellipse 55% 32% at 50% 0%,  rgba(201,168,76,0.07)  0%, transparent 65%),
+    radial-gradient(ellipse 32% 24% at 0%   55%, rgba(74,158,181,0.06)  0%, transparent 65%),
+    radial-gradient(ellipse 32% 24% at 100% 60%, rgba(60,96,88,0.08)    0%, transparent 65%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* ── PlayerHUD — glass header bar ─────────────────────────────── */
+.player-hud {
+  background: rgba(13, 31, 28, 0.96);
+  border-bottom: 1px solid rgba(201,168,76,0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hud-faction--guardian { box-shadow: 0 0 10px rgba(74,158,181,0.15); }
+.hud-faction--agent    { box-shadow: 0 0 10px rgba(192,90,58,0.15); }
+
+.hud-chapter {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--gold-dim);
+}
+
+/* ── Token pips — polished gold ───────────────────────────────── */
+.token-pip { box-shadow: 0 1px 4px rgba(201,168,76,0.2); }
+
+/* ── Code badge drama ─────────────────────────────────────────── */
+.code-badge { letter-spacing: 0.18em; }
+
+/* ── Roster — hover lift ──────────────────────────────────────── */
+.roster-player { transition: border-color 0.15s, background 0.15s; }
+.roster-player:hover { border-color: var(--border-bright); background: var(--surface-raised); }
+
+/* ── Role cards — subtle team glow ───────────────────────────── */
+.role-card--guardian { box-shadow: 0 0 32px rgba(74,158,181,0.07); }
+.role-card--agent    { box-shadow: 0 0 32px rgba(192,90,58,0.07); }
+
+/* ── Vote buttons — Playfair for gravitas ─────────────────────── */
+.vote-btn { font-family: 'Playfair Display', serif; }
+
+/* ── Policy vote cards — hover lift ──────────────────────────── */
+.policy-vote-card:hover:not(:disabled):not(.selected) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* ── Action cards — hover lift ────────────────────────────────── */
+.action-card:hover:not(:disabled):not(.locked) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* ── Chat drawer — glass surface ──────────────────────────────── */
+.chat-drawer {
+  background: rgba(13, 31, 28, 0.97);
+  border-top: 1px solid rgba(201,168,76,0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ── Disconnected banner ──────────────────────────────────────── */
+.disconnected-banner {
+  background: rgba(192,90,58,0.12);
+  border-bottom: 1px solid rgba(192,90,58,0.3);
+  color: var(--agent);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 16px;
+  text-align: center;
+  width: 100%;
+}
+
+/* ── Pro lobby banner — gold gradient card ────────────────────── */
+.pro-lobby-banner {
+  background: linear-gradient(135deg, var(--gold-faint) 0%, rgba(26,53,48,0.9) 100%);
+  border-color: var(--gold-dim);
+  border-radius: var(--radius-lg);
+}
+
+/* ── Preset pill buttons ──────────────────────────────────────── */
+.preset-btn { border-radius: 20px; }
+
+/* ── Badge polish ─────────────────────────────────────────────── */
+.roster-ready-badge { box-shadow: 0 1px 6px rgba(74,155,106,0.15); letter-spacing: 0.03em; }
+.roster-pro-badge   { box-shadow: 0 1px 6px rgba(201,168,76,0.15); letter-spacing: 0.03em; }
+
+/* ── Screen entrance animation ────────────────────────────────── */
+.screen { animation: cz-screen-in 0.25s ease both; }
+@keyframes cz-screen-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Game over / result — Playfair for drama ──────────────────── */
+.result-title { font-family: 'Playfair Display', serif; }
+
+/* ── Preset hint — gold tinted ────────────────────────────────── */
+.preset-hint {
+  background: rgba(201,168,76,0.07);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* ── Reduced motion: disable new additions ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .screen { animation: none !important; }
+  .policy-vote-card:hover, .action-card:hover { transform: none !important; }
+}
