@@ -1451,3 +1451,848 @@ input, textarea, select {
   right: 2px;
   font-size: 9px;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Crownzy Redesigned Home Screen
+   ═══════════════════════════════════════════════════════════════ */
+
+.cz-home-screen {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+/* ── Nav ─────────────────────────────────────────────────────── */
+.cz-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 40px;
+  background: rgba(13, 31, 28, 0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.cz-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cz-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cz-nav-link {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  transition: color 0.15s, border-color 0.15s;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+.cz-nav-link:hover { color: var(--text); border-color: var(--border-bright); }
+
+.cz-nav-pro-btn {
+  border-color: var(--gold-dim);
+  color: var(--gold) !important;
+}
+.cz-nav-pro-btn:hover { border-color: var(--gold) !important; }
+
+.cz-nav-pro-active {
+  font-size: 13px;
+  color: var(--gold);
+  padding: 6px 14px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 20px;
+  background: var(--gold-faint);
+}
+
+/* ── Hero ────────────────────────────────────────────────────── */
+.cz-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, #0d1f1c 0%, #102B2B 50%, #0a1a17 100%);
+  display: flex;
+  align-items: center;
+}
+
+.cz-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 65% 50%, rgba(234, 196, 106, 0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 65%, rgba(30, 77, 67, 0.4) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.cz-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 72px 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.cz-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cz-hero-genre {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin: 0;
+}
+
+.cz-hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.18;
+  text-wrap: balance;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cz-hero-title-gold {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.cz-hero-desc {
+  font-size: 1.0rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 400px;
+  margin: 0;
+}
+
+.cz-hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cz-how-link {
+  background: none;
+  border: none;
+  color: var(--gold-dim);
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  padding: 0;
+  text-align: left;
+  transition: color 0.15s;
+  min-height: auto;
+}
+.cz-how-link:hover { color: var(--gold); }
+
+.cz-hero-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cz-hero-art svg {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  filter: drop-shadow(0 20px 60px rgba(201, 168, 76, 0.1));
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.cz-btn-primary {
+  background: var(--gold);
+  color: #0d1f1c;
+  border: 2px solid var(--gold);
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s, opacity 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cz-btn-primary:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.3); }
+.cz-btn-primary:active:not(:disabled) { transform: scale(0.97); }
+.cz-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.cz-btn-secondary {
+  background: transparent;
+  color: var(--gold);
+  border: 2px solid var(--gold-dim);
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+  font-family: inherit;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cz-btn-secondary:hover { border-color: var(--gold); background: var(--gold-faint); transform: translateY(-1px); }
+.cz-btn-secondary:active { transform: scale(0.97); }
+
+.cz-btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  transition: color 0.15s;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.cz-btn-ghost:hover { color: var(--text); }
+
+.cz-btn-gold {
+  background: var(--gold);
+  color: #0d1f1c;
+  border: 2px solid var(--gold);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.cz-btn-gold:hover { opacity: 0.85; }
+
+/* ── Error banner ─────────────────────────────────────────────── */
+.cz-error-banner {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  padding: 10px 16px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 600px;
+  width: calc(100% - 48px);
+  margin: 16px auto;
+}
+.cz-error-banner button {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  min-height: auto;
+  padding: 0 4px;
+  font-size: 14px;
+}
+
+/* ── Modal ───────────────────────────────────────────────────── */
+.cz-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.cz-modal-box {
+  background: var(--surface);
+  border: 1px solid var(--gold-dim);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201,168,76,0.08);
+  animation: cz-modal-in 0.22s ease-out;
+}
+
+@keyframes cz-modal-in {
+  from { transform: translateY(20px) scale(0.96); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+.cz-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cz-modal-header h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin: 0;
+}
+
+.cz-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cz-modal-error {
+  font-size: 13px;
+  color: var(--danger);
+  margin: 0;
+}
+
+.cz-emblem-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cz-emblem-btn {
+  font-size: 20px;
+  padding: 8px 10px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s, transform 0.1s;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cz-emblem-btn:hover { border-color: var(--gold-dim); transform: scale(1.08); }
+.cz-emblem-btn.selected { border-color: var(--gold); background: var(--gold-faint); }
+
+.cz-emblem-locked {
+  font-size: 20px;
+  padding: 8px 10px;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  opacity: 0.4;
+  cursor: not-allowed;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.cz-emblem-locked span {
+  position: absolute;
+  top: 2px; right: 2px;
+  font-size: 9px;
+}
+
+.cz-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* ── Section shared ───────────────────────────────────────────── */
+.cz-section-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 48px;
+  width: 100%;
+}
+
+.cz-section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0 0 32px;
+}
+
+/* ── Mode cards ───────────────────────────────────────────────── */
+.cz-modes-section {
+  padding: 64px 0;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, #0d1f1c 0%, #0a1a17 100%);
+}
+
+.cz-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.cz-mode-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s, transform 0.2s;
+  animation: cz-card-in 0.35s ease-out both;
+}
+.cz-mode-card:nth-child(2) { animation-delay: 0.06s; }
+.cz-mode-card:nth-child(3) { animation-delay: 0.12s; }
+
+@keyframes cz-card-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.cz-mode-card:hover { border-color: var(--gold-dim); transform: translateY(-3px); }
+.cz-mode-card.cz-mode-locked { opacity: 0.6; }
+.cz-mode-card.cz-mode-locked:hover { transform: none; border-color: var(--border); }
+
+.cz-mode-icon { font-size: 28px; line-height: 1; }
+
+.cz-mode-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--text);
+  font-weight: 700;
+  margin: 0;
+}
+
+.cz-mode-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  flex: 1;
+  margin: 0;
+}
+
+.cz-lock-icon { font-size: 12px; }
+
+.cz-mode-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  align-self: flex-start;
+}
+.cz-badge-free { background: var(--surface-raised); border: 1px solid var(--border); color: var(--text-muted); }
+.cz-badge-pro  { background: var(--gold-faint); border: 1px solid var(--gold-dim); color: var(--gold); }
+
+.cz-pro-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-dim);
+  border-radius: 12px;
+  padding: 22px 28px;
+  flex-wrap: wrap;
+}
+
+.cz-pro-cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  margin: 0 0 4px;
+}
+.cz-pro-cta-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── How-to steps ─────────────────────────────────────────────── */
+.cz-steps-section {
+  padding: 64px 0;
+  border-top: 1px solid var(--border);
+}
+
+.cz-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.cz-step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cz-step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold-faint);
+  line-height: 1;
+}
+.cz-step h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--gold);
+  margin: 0;
+}
+.cz-step p { font-size: 13px; line-height: 1.6; margin: 0; }
+
+/* ── Footer ───────────────────────────────────────────────────── */
+.cz-footer {
+  border-top: 1px solid var(--border);
+  padding: 48px 0 32px;
+  margin-top: auto;
+}
+
+.cz-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.cz-footer-social {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cz-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s;
+  min-height: 44px;
+}
+.cz-social-link:hover { color: var(--text); }
+.cz-social-discord:hover { border-color: #5865f2; color: #5865f2; }
+.cz-social-x:hover { border-color: var(--text); color: var(--text); }
+.cz-social-ig:hover { border-color: #e1306c; color: #e1306c; }
+
+.cz-merch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+  transition: opacity 0.15s;
+  min-height: 44px;
+}
+.cz-merch-link:hover { opacity: 0.85; }
+
+.cz-footer-copy {
+  font-size: 12px;
+  color: var(--text-faint);
+  text-align: center;
+  margin: 0;
+}
+
+.cz-footer-legal {
+  font-size: 12px;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+.cz-footer-btn {
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  cursor: pointer;
+  font-size: inherit;
+  text-decoration: underline;
+  padding: 0;
+  min-height: auto;
+  font-family: inherit;
+}
+.cz-footer-btn:hover { color: var(--text-muted); }
+
+/* ── Flame animation ──────────────────────────────────────────── */
+@keyframes cz-torch-flicker {
+  0%, 100% { opacity: 0.9;  transform: scaleX(1)    scaleY(1);    }
+  20%       { opacity: 0.75; transform: scaleX(1.06) scaleY(0.94); }
+  50%       { opacity: 1;    transform: scaleX(0.94) scaleY(1.06); }
+  75%       { opacity: 0.82; transform: scaleX(1.04) scaleY(0.96); }
+}
+
+.cz-flame-left  {
+  transform-origin: 73px 230px;
+  animation: cz-torch-flicker 1.9s ease-in-out infinite;
+}
+.cz-flame-right {
+  transform-origin: 327px 230px;
+  animation: cz-torch-flicker 1.9s ease-in-out infinite;
+  animation-delay: 0.45s;
+}
+
+/* ── Crown gleam ──────────────────────────────────────────────── */
+@keyframes cz-crown-gleam {
+  0%, 82%, 100% { opacity: 0;   }
+  88%            { opacity: 0.6; }
+  94%            { opacity: 0.2; }
+}
+
+.cz-crown-gleam {
+  animation: cz-crown-gleam 9s ease-in-out infinite;
+}
+
+/* ── Mote drift ───────────────────────────────────────────────── */
+@keyframes cz-mote-drift {
+  0%   { transform: translate(0, 0);    opacity: 0;   }
+  10%  { opacity: 0.5; }
+  90%  { opacity: 0.25; }
+  100% { transform: translate(8px, -90px); opacity: 0; }
+}
+
+.cz-mote { animation: cz-mote-drift linear infinite; }
+.cz-mote-1 { animation-duration: 14s; animation-delay: 0s; }
+.cz-mote-2 { animation-duration: 18s; animation-delay: 3.5s; }
+.cz-mote-3 { animation-duration: 12s; animation-delay: 6s; }
+.cz-mote-4 { animation-duration: 17s; animation-delay: 9s; }
+.cz-mote-5 { animation-duration: 15s; animation-delay: 2s; }
+.cz-mote-6 { animation-duration: 20s; animation-delay: 11s; }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .cz-hero-inner { padding: 56px 32px; gap: 36px; }
+  .cz-section-inner { padding: 0 32px; }
+  .cz-modes-grid { grid-template-columns: repeat(3, 1fr); }
+  .cz-steps-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .cz-hero-inner {
+    grid-template-columns: 1fr;
+    padding: 48px 24px;
+    gap: 32px;
+  }
+  .cz-hero-art { order: -1; }
+  .cz-hero-art svg { max-width: 320px; }
+  .cz-hero-desc { max-width: 100%; }
+  .cz-modes-grid { grid-template-columns: 1fr; }
+  .cz-steps-grid { grid-template-columns: 1fr; }
+  .cz-section-inner { padding: 0 24px; }
+}
+
+@media (max-width: 600px) {
+  .cz-nav { padding: 12px 16px; }
+  .cz-nav-brand { font-size: 1.1rem; }
+  .cz-hero-inner { padding: 36px 16px; }
+  .cz-hero-title { font-size: 2rem; }
+  .cz-hero-ctas { flex-direction: column; }
+  .cz-btn-primary,
+  .cz-btn-secondary { width: 100%; text-align: center; justify-content: center; }
+  .cz-modes-section { padding: 44px 0; }
+  .cz-steps-section { padding: 44px 0; }
+  .cz-section-inner { padding: 0 16px; }
+  .cz-pro-cta { flex-direction: column; align-items: flex-start; }
+  .cz-modal-box { padding: 24px 20px; }
+}
+
+/* ── Reduced motion ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .cz-flame-left,
+  .cz-flame-right,
+  .cz-crown-gleam,
+  .cz-mote,
+  .cz-mode-card,
+  .cz-modal-box { animation: none !important; transition: none !important; }
+  .cz-btn-primary:hover,
+  .cz-btn-secondary:hover,
+  .cz-mode-card:hover { transform: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Crownzy Global Game Theme — Playfair Display + Atmosphere
+   Applied to ALL in-game screens, not just the homepage.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Typography upgrade across all screens ────────────────────── */
+h1, h2, h3,
+.phase-chapter,
+.crisis-name,
+.policy-title,
+.code-badge { font-family: 'Playfair Display', Georgia, serif; }
+
+.phase-chapter { font-style: italic; color: var(--gold); }
+.crisis-name { font-size: 1.6rem; }
+
+/* ── Atmospheric body background ──────────────────────────────── */
+body {
+  background:
+    radial-gradient(ellipse 55% 32% at 50% 0%,  rgba(201,168,76,0.07)  0%, transparent 65%),
+    radial-gradient(ellipse 32% 24% at 0%   55%, rgba(74,158,181,0.06)  0%, transparent 65%),
+    radial-gradient(ellipse 32% 24% at 100% 60%, rgba(60,96,88,0.08)    0%, transparent 65%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* ── PlayerHUD — glass header bar ─────────────────────────────── */
+.player-hud {
+  background: rgba(13, 31, 28, 0.96);
+  border-bottom: 1px solid rgba(201,168,76,0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hud-faction--guardian { box-shadow: 0 0 10px rgba(74,158,181,0.15); }
+.hud-faction--agent    { box-shadow: 0 0 10px rgba(192,90,58,0.15); }
+
+.hud-chapter {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--gold-dim);
+}
+
+/* ── Token pips — polished gold ───────────────────────────────── */
+.token-pip { box-shadow: 0 1px 4px rgba(201,168,76,0.2); }
+
+/* ── Code badge drama ─────────────────────────────────────────── */
+.code-badge { letter-spacing: 0.18em; }
+
+/* ── Roster — hover lift ──────────────────────────────────────── */
+.roster-player { transition: border-color 0.15s, background 0.15s; }
+.roster-player:hover { border-color: var(--border-bright); background: var(--surface-raised); }
+
+/* ── Role cards — subtle team glow ───────────────────────────── */
+.role-card--guardian { box-shadow: 0 0 32px rgba(74,158,181,0.07); }
+.role-card--agent    { box-shadow: 0 0 32px rgba(192,90,58,0.07); }
+
+/* ── Vote buttons — Playfair for gravitas ─────────────────────── */
+.vote-btn { font-family: 'Playfair Display', serif; }
+
+/* ── Policy vote cards — hover lift ──────────────────────────── */
+.policy-vote-card:hover:not(:disabled):not(.selected) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* ── Action cards — hover lift ────────────────────────────────── */
+.action-card:hover:not(:disabled):not(.locked) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* ── Chat drawer — glass surface ──────────────────────────────── */
+.chat-drawer {
+  background: rgba(13, 31, 28, 0.97);
+  border-top: 1px solid rgba(201,168,76,0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ── Disconnected banner ──────────────────────────────────────── */
+.disconnected-banner {
+  background: rgba(192,90,58,0.12);
+  border-bottom: 1px solid rgba(192,90,58,0.3);
+  color: var(--agent);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 16px;
+  text-align: center;
+  width: 100%;
+}
+
+/* ── Pro lobby banner — gold gradient card ────────────────────── */
+.pro-lobby-banner {
+  background: linear-gradient(135deg, var(--gold-faint) 0%, rgba(26,53,48,0.9) 100%);
+  border-color: var(--gold-dim);
+  border-radius: var(--radius-lg);
+}
+
+/* ── Preset pill buttons ──────────────────────────────────────── */
+.preset-btn { border-radius: 20px; }
+
+/* ── Badge polish ─────────────────────────────────────────────── */
+.roster-ready-badge { box-shadow: 0 1px 6px rgba(74,155,106,0.15); letter-spacing: 0.03em; }
+.roster-pro-badge   { box-shadow: 0 1px 6px rgba(201,168,76,0.15); letter-spacing: 0.03em; }
+
+/* ── Screen entrance animation ────────────────────────────────── */
+.screen { animation: cz-screen-in 0.25s ease both; }
+@keyframes cz-screen-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Game over / result — Playfair for drama ──────────────────── */
+.result-title { font-family: 'Playfair Display', serif; }
+
+/* ── Preset hint — gold tinted ────────────────────────────────── */
+.preset-hint {
+  background: rgba(201,168,76,0.07);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* ── Reduced motion: disable new additions ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .screen { animation: none !important; }
+  .policy-vote-card:hover, .action-card:hover { transform: none !important; }
+}

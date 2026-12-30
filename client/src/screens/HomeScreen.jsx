@@ -59,10 +59,9 @@ function HowToPlayModal({ onClose }) {
   );
 }
 
-// SVG icon components
 function DiscordIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
     </svg>
   );
@@ -70,7 +69,7 @@ function DiscordIcon() {
 
 function XIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
     </svg>
   );
@@ -78,7 +77,7 @@ function XIcon() {
 
 function InstagramIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
     </svg>
   );
@@ -86,8 +85,233 @@ function InstagramIcon() {
 
 function ShopIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+    </svg>
+  );
+}
+
+function CrownMark({ size = 36 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect width="36" height="36" rx="8" fill="#102B2B"/>
+      <path d="M5 26 L5 16 L11 21 L18 7 L25 21 L31 16 L31 26 Z" fill="#EAC46A"/>
+      <rect x="5" y="24" width="26" height="4" rx="2" fill="#c9a040"/>
+      <circle cx="18" cy="16" r="3" fill="#102B2B"/>
+      <circle cx="18" cy="16" r="1.6" fill="#EAC46A"/>
+      <circle cx="18" cy="16" r="0.8" fill="#9B4C48"/>
+    </svg>
+  );
+}
+
+function CourtArt() {
+  return (
+    <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crownzy throne room illustration">
+      <defs>
+        <radialGradient id="cz-chamber" cx="50%" cy="52%" r="55%">
+          <stop offset="0%" stopColor="#1E4D43"/>
+          <stop offset="70%" stopColor="#132e29"/>
+          <stop offset="100%" stopColor="#102B2B"/>
+        </radialGradient>
+        <radialGradient id="cz-torch-l" cx="20%" cy="42%" r="50%">
+          <stop offset="0%" stopColor="#c9843a" stopOpacity="0.28"/>
+          <stop offset="100%" stopColor="#c9843a" stopOpacity="0"/>
+        </radialGradient>
+        <radialGradient id="cz-torch-r" cx="80%" cy="42%" r="50%">
+          <stop offset="0%" stopColor="#c9843a" stopOpacity="0.28"/>
+          <stop offset="100%" stopColor="#c9843a" stopOpacity="0"/>
+        </radialGradient>
+        <radialGradient id="cz-crown-aura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#EAC46A" stopOpacity="0.5"/>
+          <stop offset="100%" stopColor="#EAC46A" stopOpacity="0"/>
+        </radialGradient>
+        <radialGradient id="cz-vignette" cx="50%" cy="50%" r="65%">
+          <stop offset="0%" stopColor="transparent"/>
+          <stop offset="100%" stopColor="#102B2B" stopOpacity="0.55"/>
+        </radialGradient>
+        <filter id="cz-glow-sm">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="cz-glow-lg">
+          <feGaussianBlur stdDeviation="10"/>
+        </filter>
+        <filter id="cz-flame-blur">
+          <feGaussianBlur stdDeviation="1.5"/>
+        </filter>
+      </defs>
+
+      {/* Chamber background */}
+      <rect width="400" height="520" fill="url(#cz-chamber)"/>
+
+      {/* Torch warm light */}
+      <rect width="400" height="520" fill="url(#cz-torch-l)"/>
+      <rect width="400" height="520" fill="url(#cz-torch-r)"/>
+
+      {/* Arch / vault ceiling */}
+      <path d="M0 0 L0 100 Q200 -10 400 100 L400 0 Z" fill="#0d2520"/>
+      <path d="M20 100 Q200 15 380 100" stroke="#2a4a42" strokeWidth="1.5" fill="none"/>
+      <path d="M50 110 Q200 30 350 110" stroke="#1E4D43" strokeWidth="0.8" fill="none"/>
+
+      {/* Left pillar */}
+      <rect x="22" y="90" width="34" height="430" fill="#152e28" stroke="#234038" strokeWidth="1"/>
+      <rect x="14" y="90" width="10" height="430" fill="#102B2B"/>
+      <rect x="56" y="90" width="8" height="430" fill="#1E4D43" opacity="0.3"/>
+      {/* Pillar capital */}
+      <ellipse cx="39" cy="90" rx="26" ry="9" fill="#2a4a42"/>
+      <ellipse cx="39" cy="90" rx="22" ry="6" fill="#1E4D43"/>
+
+      {/* Right pillar */}
+      <rect x="344" y="90" width="34" height="430" fill="#152e28" stroke="#234038" strokeWidth="1"/>
+      <rect x="376" y="90" width="10" height="430" fill="#102B2B"/>
+      <rect x="336" y="90" width="8" height="430" fill="#1E4D43" opacity="0.3"/>
+      {/* Pillar capital */}
+      <ellipse cx="361" cy="90" rx="26" ry="9" fill="#2a4a42"/>
+      <ellipse cx="361" cy="90" rx="22" ry="6" fill="#1E4D43"/>
+
+      {/* Left banner */}
+      <path d="M62 95 L62 230 L72 220 L82 230 L82 95 Z" fill="#1E4D43"/>
+      <path d="M62 95 L82 95" stroke="#2a5a4a" strokeWidth="2"/>
+      <line x1="66" y1="118" x2="78" y2="118" stroke="#2a6050" strokeWidth="0.8"/>
+      <line x1="66" y1="140" x2="78" y2="140" stroke="#2a6050" strokeWidth="0.8"/>
+      <line x1="66" y1="162" x2="78" y2="162" stroke="#2a6050" strokeWidth="0.8"/>
+      <line x1="66" y1="184" x2="78" y2="184" stroke="#2a6050" strokeWidth="0.8"/>
+      {/* Banner emblem */}
+      <path d="M68 150 L72 143 L76 150 L80 143" stroke="#EAC46A" strokeWidth="0.8" fill="none" opacity="0.5"/>
+
+      {/* Right banner */}
+      <path d="M318 95 L318 230 L328 220 L338 230 L338 95 Z" fill="#1E4D43"/>
+      <path d="M318 95 L338 95" stroke="#2a5a4a" strokeWidth="2"/>
+      <line x1="322" y1="118" x2="334" y2="118" stroke="#2a6050" strokeWidth="0.8"/>
+      <line x1="322" y1="140" x2="334" y2="140" stroke="#2a6050" strokeWidth="0.8"/>
+      <line x1="322" y1="162" x2="334" y2="162" stroke="#2a6050" strokeWidth="0.8"/>
+      <line x1="322" y1="184" x2="334" y2="184" stroke="#2a6050" strokeWidth="0.8"/>
+      <path d="M322 150 L326 143 L330 150 L334 143" stroke="#EAC46A" strokeWidth="0.8" fill="none" opacity="0.5"/>
+
+      {/* Stone floor */}
+      <path d="M0 430 L400 430 L440 520 L-40 520 Z" fill="#0c2018"/>
+      <path d="M0 430 L400 430" stroke="#234038" strokeWidth="1.5"/>
+      {/* Floor tile lines */}
+      <line x1="80" y1="430" x2="60" y2="520" stroke="#132820" strokeWidth="1"/>
+      <line x1="200" y1="430" x2="200" y2="520" stroke="#132820" strokeWidth="1"/>
+      <line x1="320" y1="430" x2="340" y2="520" stroke="#132820" strokeWidth="1"/>
+      <line x1="0" y1="455" x2="400" y2="455" stroke="#132820" strokeWidth="0.8"/>
+      <line x1="0" y1="480" x2="400" y2="480" stroke="#132820" strokeWidth="0.8"/>
+      <line x1="0" y1="505" x2="400" y2="505" stroke="#132820" strokeWidth="0.8"/>
+
+      {/* Dais / throne platform — 3 steps */}
+      <rect x="90" y="395" width="220" height="38" rx="2" fill="#132d28" stroke="#234038" strokeWidth="1"/>
+      <rect x="90" y="393" width="220" height="4" rx="1" fill="#8a6830" opacity="0.5"/>
+      <rect x="110" y="362" width="180" height="36" rx="2" fill="#182e28" stroke="#2a4040" strokeWidth="1"/>
+      <rect x="110" y="360" width="180" height="4" rx="1" fill="#8a6830" opacity="0.4"/>
+      <rect x="130" y="334" width="140" height="32" rx="2" fill="#1c3530" stroke="#2e4a44" strokeWidth="1"/>
+      <rect x="130" y="332" width="140" height="4" rx="1" fill="#8a6830" opacity="0.4"/>
+
+      {/* Throne silhouette */}
+      {/* Throne base */}
+      <rect x="162" y="250" width="76" height="84" rx="3" fill="#0e2420"/>
+      {/* Throne back tall */}
+      <path d="M162 250 L162 160 Q200 148 238 160 L238 250 Z" fill="#0d1e1a"/>
+      {/* Throne back top ornament */}
+      <path d="M172 165 Q200 150 228 165 Q220 155 200 148 Q180 155 172 165 Z" fill="#122820"/>
+      {/* Three crown finials on throne back */}
+      <circle cx="185" cy="158" r="6" fill="#152a24" stroke="#234038" strokeWidth="1"/>
+      <path d="M182 155 L185 149 L188 155" fill="#1E4D43" stroke="#234038" strokeWidth="0.5"/>
+      <circle cx="200" cy="153" r="7" fill="#152a24" stroke="#234038" strokeWidth="1"/>
+      <path d="M197 150 L200 143 L203 150" fill="#1E4D43" stroke="#234038" strokeWidth="0.5"/>
+      <circle cx="215" cy="158" r="6" fill="#152a24" stroke="#234038" strokeWidth="1"/>
+      <path d="M212 155 L215 149 L218 155" fill="#1E4D43" stroke="#234038" strokeWidth="0.5"/>
+      {/* Throne armrests */}
+      <rect x="155" y="265" width="14" height="30" rx="3" fill="#0e2420"/>
+      <rect x="231" y="265" width="14" height="30" rx="3" fill="#0e2420"/>
+      {/* Throne seat cushion */}
+      <rect x="163" y="295" width="74" height="20" rx="4" fill="#1E4D43" opacity="0.6"/>
+
+      {/* Crown glow aura */}
+      <circle cx="200" cy="145" r="68" fill="url(#cz-crown-aura)" filter="url(#cz-glow-lg)"/>
+
+      {/* Crown */}
+      <g transform="translate(165, 100)" filter="url(#cz-glow-sm)">
+        {/* Crown body */}
+        <path d="M0 55 L0 24 L13 40 L35 2 L57 40 L70 24 L70 55 Z" fill="#EAC46A"/>
+        {/* Shading inner */}
+        <path d="M0 55 L0 36 L13 48 L35 18 L57 48 L70 36 L70 55 Z" fill="#c9a040" opacity="0.4"/>
+        {/* Base band */}
+        <rect x="0" y="52" width="70" height="10" rx="3" fill="#b08830"/>
+        <rect x="0" y="52" width="70" height="4" rx="2" fill="#EAC46A" opacity="0.5"/>
+        {/* Center gem — Intrigue red */}
+        <circle cx="35" cy="20" r="6" fill="#9B4C48" stroke="#c9a040" strokeWidth="1"/>
+        <circle cx="35" cy="20" r="3" fill="#c06060" opacity="0.8"/>
+        {/* Side gems — Parchment */}
+        <circle cx="8" cy="38" r="3.5" fill="#FAECCC" stroke="#c9a040" strokeWidth="0.8"/>
+        <circle cx="62" cy="38" r="3.5" fill="#FAECCC" stroke="#c9a040" strokeWidth="0.8"/>
+        {/* Crown shine highlights */}
+        <path d="M14 22 L20 15" stroke="rgba(255,255,255,0.7)" strokeWidth="1.5" strokeLinecap="round"/>
+        <path d="M50 22 L56 15" stroke="rgba(255,255,255,0.4)" strokeWidth="1" strokeLinecap="round"/>
+        {/* Gleam flash (animated via CSS) */}
+        <ellipse cx="35" cy="30" rx="30" ry="10" fill="white" opacity="0" className="cz-crown-gleam"/>
+      </g>
+
+      {/* Left councillor — cloaked figure */}
+      <g transform="translate(44, 285)">
+        {/* Hood / head */}
+        <ellipse cx="30" cy="52" rx="18" ry="22" fill="#0d1e1a"/>
+        <path d="M12 48 Q30 30 48 48" fill="#102B2B"/>
+        <path d="M14 55 Q30 42 46 55" stroke="#182e28" strokeWidth="1" fill="none"/>
+        {/* Cloak body */}
+        <path d="M12 70 Q0 90 0 130 L60 130 Q60 90 48 70 Q38 64 30 65 Q22 64 12 70 Z" fill="#0d1e1a"/>
+        {/* Cloak fold lines */}
+        <path d="M20 80 Q28 100 24 130" stroke="#122820" strokeWidth="1" fill="none"/>
+        <path d="M40 80 Q32 100 36 130" stroke="#122820" strokeWidth="1" fill="none"/>
+        {/* Glint of an eye */}
+        <ellipse cx="25" cy="55" rx="3" ry="2" fill="#122820"/>
+        <circle cx="25" cy="55" r="1" fill="#EAC46A" opacity="0.3"/>
+      </g>
+
+      {/* Right councillor — slightly different pose */}
+      <g transform="translate(296, 278)">
+        <ellipse cx="30" cy="58" rx="18" ry="24" fill="#0d1e1a"/>
+        <path d="M12 54 Q30 34 48 54" fill="#102B2B"/>
+        <path d="M14 61 Q30 48 46 61" stroke="#182e28" strokeWidth="1" fill="none"/>
+        <path d="M12 76 Q0 96 2 136 L58 136 Q60 96 48 76 Q38 70 30 71 Q22 70 12 76 Z" fill="#0d1e1a"/>
+        <path d="M20 86 Q28 108 24 136" stroke="#122820" strokeWidth="1" fill="none"/>
+        <path d="M40 86 Q33 108 37 136" stroke="#122820" strokeWidth="1" fill="none"/>
+        {/* Councillor holds a dagger suggestion */}
+        <path d="M42 100 L48 118" stroke="#2a4a42" strokeWidth="2" strokeLinecap="round"/>
+        <ellipse cx="34" cy="62" rx="3" ry="2" fill="#122820"/>
+        <circle cx="34" cy="62" r="1" fill="#EAC46A" opacity="0.3"/>
+      </g>
+
+      {/* Left torch bracket */}
+      <rect x="68" y="230" width="10" height="44" rx="2" fill="#8a6830"/>
+      <rect x="60" y="224" width="26" height="12" rx="3" fill="#8a6830"/>
+      {/* Left torch base glow */}
+      <circle cx="73" cy="216" r="16" fill="#c9843a" opacity="0.15" filter="url(#cz-flame-blur)"/>
+      {/* Left torch flame layers */}
+      <ellipse cx="73" cy="210" rx="9" ry="16" fill="#c9843a" opacity="0.9" className="cz-flame-left"/>
+      <ellipse cx="73" cy="206" rx="5" ry="11" fill="#EAC46A" opacity="0.85" className="cz-flame-left"/>
+      <ellipse cx="73" cy="204" rx="2.5" ry="6" fill="#FAECCC" opacity="0.6" className="cz-flame-left"/>
+
+      {/* Right torch bracket */}
+      <rect x="322" y="230" width="10" height="44" rx="2" fill="#8a6830"/>
+      <rect x="314" y="224" width="26" height="12" rx="3" fill="#8a6830"/>
+      {/* Right torch base glow */}
+      <circle cx="327" cy="216" r="16" fill="#c9843a" opacity="0.15" filter="url(#cz-flame-blur)"/>
+      {/* Right torch flame layers */}
+      <ellipse cx="327" cy="210" rx="9" ry="16" fill="#c9843a" opacity="0.9" className="cz-flame-right"/>
+      <ellipse cx="327" cy="206" rx="5" ry="11" fill="#EAC46A" opacity="0.85" className="cz-flame-right"/>
+      <ellipse cx="327" cy="204" rx="2.5" ry="6" fill="#FAECCC" opacity="0.6" className="cz-flame-right"/>
+
+      {/* Floating motes */}
+      <circle cx="110" cy="310" r="1.5" fill="#EAC46A" opacity="0.5" className="cz-mote cz-mote-1"/>
+      <circle cx="88" cy="260" r="1" fill="#EAC46A" opacity="0.4" className="cz-mote cz-mote-2"/>
+      <circle cx="310" cy="295" r="1.5" fill="#EAC46A" opacity="0.5" className="cz-mote cz-mote-3"/>
+      <circle cx="330" cy="250" r="1" fill="#EAC46A" opacity="0.3" className="cz-mote cz-mote-4"/>
+      <circle cx="195" cy="380" r="1" fill="#EAC46A" opacity="0.3" className="cz-mote cz-mote-5"/>
+      <circle cx="210" cy="300" r="1.5" fill="#EAC46A" opacity="0.4" className="cz-mote cz-mote-6"/>
+
+      {/* Vignette overlay */}
+      <rect width="400" height="520" fill="url(#cz-vignette)"/>
     </svg>
   );
 }
@@ -104,7 +328,6 @@ export default function HomeScreen() {
 
   const FREE_EMOJIS = ["🎭","🦅","🐺","🦁","🐉","⚔️","🛡️","🌙","🌿","🔱","🌊","🗡️"];
   const PRO_EMOJIS  = ["👑","💎","🏆","✨","🌟","🃏"];
-  const EMOJIS = isPro ? [...FREE_EMOJIS, ...PRO_EMOJIS] : FREE_EMOJIS;
 
   function create() {
     const n = name.trim();
@@ -120,191 +343,263 @@ export default function HomeScreen() {
     emit("join_room", { roomCode: c, playerName: n, emoji, proToken: getProToken() });
   }
 
+  function closeView() {
+    setView("home");
+    setErrorMsg(null);
+  }
+
   return (
-    <div className="screen">
-      <div className="home-hero">
-        <div className="home-crown">
-          {/* SVG crown emblem */}
-          <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-            <rect width="72" height="72" rx="14" fill="#122820"/>
-            <path d="M10 52 L10 32 L21 43 L36 14 L51 43 L62 32 L62 52 Z" fill="#c9a84c"/>
-            <rect x="10" y="49" width="52" height="6" rx="3" fill="#8a7035"/>
-            <circle cx="36" cy="33" r="5" fill="#0d1f1c"/>
-            <circle cx="36" cy="33" r="2.8" fill="#e8c060"/>
-            <path d="M18 56 Q36 66 54 56 L54 70 Q36 62 18 70 Z" fill="#0d1f1c" opacity="0.8"/>
-            <path d="M18 56 Q36 64 54 56" stroke="#2a4a42" fill="none" strokeWidth="1.5"/>
-          </svg>
-        </div>
-        <h1 className="home-title">Crownzy</h1>
-        <p className="home-tagline">Betray your friends. Win the crown.</p>
-      </div>
+    <div className="cz-home-screen">
 
-      {errorMsg && (
-        <div className="error-banner" style={{ marginBottom: 12 }}>
-          {errorMsg}
-          <button className="btn btn-sm btn-ghost" style={{ marginLeft: 10 }} onClick={() => setErrorMsg(null)}>✕</button>
+      {/* ── Navigation ───────────────────────────────────────── */}
+      <header className="cz-nav">
+        <div className="cz-nav-brand">
+          <CrownMark size={32} />
+          <span>CROWNZY</span>
         </div>
-      )}
-
-      {view === "home" && (
-        <div className="home-actions">
-          <button className="btn btn-primary btn-lg btn-full" onClick={() => setView("create")}>Create Room</button>
-          <button className="btn btn-secondary btn-lg btn-full" onClick={() => setView("join")}>Join Room</button>
-          <button className="btn btn-ghost btn-full" onClick={() => setShowHow(true)}>How to Play</button>
-          {!isPro && (
-            <div className="pro-home-banner">
-              <p className="pro-home-title">👑 Crownzy Pro</p>
-              <p className="pro-home-desc">
-                Unlock <strong>Secrets of the Archive</strong> &amp; <strong>Shadow Court</strong> modes, plus exclusive Crown Emblems for your roster.
-              </p>
-              <SubscribeButton className="btn btn-gold btn-full" />
-            </div>
+        <nav className="cz-nav-links">
+          <button className="cz-nav-link" onClick={() => setShowHow(true)}>How to Play</button>
+          {isPro ? (
+            <span className="cz-nav-pro-active">👑 Pro</span>
+          ) : (
+            <SubscribeButton className="cz-nav-link cz-nav-pro-btn" />
           )}
-          {isPro && (
-            <div className="pro-home-active">
-              <span>👑 Pro Active — Crown Emblems &amp; Pro Modes Unlocked</span>
+        </nav>
+      </header>
+
+      {/* ── Hero ─────────────────────────────────────────────── */}
+      <section className="cz-hero" aria-label="Game introduction">
+        <div className="cz-hero-inner">
+          <div className="cz-hero-copy">
+            <p className="cz-hero-genre">Social Deduction · 5–10 Players</p>
+            <h1 className="cz-hero-title">
+              Betray your friends.
+              <span className="cz-hero-title-gold">Win the crown.</span>
+            </h1>
+            <p className="cz-hero-desc">
+              A council of rivals. Vote on crises, wield secret influence, and unmask
+              the traitor before Aurelia falls.
+            </p>
+            <div className="cz-hero-ctas">
+              <button className="cz-btn-primary" onClick={() => setView("create")}>
+                Create Room
+              </button>
+              <button className="cz-btn-secondary" onClick={() => setView("join")}>
+                Join Room
+              </button>
             </div>
-          )}
-        </div>
-      )}
-
-      {(view === "create" || view === "join") && (
-        <div className="card flex-col" style={{ maxWidth: 360 }}>
-          <h3>{view === "create" ? "Create Room" : "Join Room"}</h3>
-
-          <div>
-            <label className="text-muted" style={{ display: "block", marginBottom: 6 }}>Your name</label>
-            <input
-              placeholder="Your name..."
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={20}
-              onKeyDown={(e) => e.key === "Enter" && (view === "create" ? create() : join())}
-            />
+            <button className="cz-how-link" onClick={() => setShowHow(true)}>
+              How to Play →
+            </button>
           </div>
+          <div className="cz-hero-art" aria-hidden="true">
+            <CourtArt />
+          </div>
+        </div>
+      </section>
 
-          <div>
-            <label className="text-muted" style={{ display: "block", marginBottom: 6 }}>Choose an emblem</label>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {FREE_EMOJIS.map((e) => (
-                <button
-                  key={e}
-                  className="btn"
-                  style={{
-                    fontSize: 22, padding: "6px 10px",
-                    border: `2px solid ${emoji === e ? "var(--gold)" : "var(--border)"}`,
-                    background: emoji === e ? "var(--gold-faint)" : "var(--surface-raised)",
-                  }}
-                  onClick={() => setEmoji(e)}
-                >
-                  {e}
-                </button>
-              ))}
-              {PRO_EMOJIS.map((e) => (
-                isPro ? (
+      {/* ── Error banner ─────────────────────────────────────── */}
+      {errorMsg && (
+        <div className="cz-error-banner" role="alert">
+          {errorMsg}
+          <button aria-label="Dismiss" onClick={() => setErrorMsg(null)}>✕</button>
+        </div>
+      )}
+
+      {/* ── Create / Join modal ───────────────────────────────── */}
+      {view !== "home" && (
+        <div
+          className="cz-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={view === "create" ? "Create Room" : "Join Room"}
+          onClick={closeView}
+        >
+          <div className="cz-modal-box" onClick={(e) => e.stopPropagation()}>
+            <div className="cz-modal-header">
+              <CrownMark size={28} />
+              <h2>{view === "create" ? "Create Room" : "Join Room"}</h2>
+            </div>
+
+            <label className="cz-label">
+              Your name
+              <input
+                placeholder="Enter your name…"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={20}
+                autoFocus
+                onKeyDown={(e) => e.key === "Enter" && (view === "create" ? create() : join())}
+              />
+            </label>
+
+            <div className="cz-label">
+              <span>Choose your emblem</span>
+              <div className="cz-emblem-grid">
+                {FREE_EMOJIS.map((e) => (
                   <button
                     key={e}
-                    className="btn"
-                    style={{
-                      fontSize: 22, padding: "6px 10px",
-                      border: `2px solid ${emoji === e ? "var(--gold)" : "var(--gold-dim)"}`,
-                      background: emoji === e ? "var(--gold-faint)" : "var(--surface-raised)",
-                    }}
+                    type="button"
+                    className={`cz-emblem-btn${emoji === e ? " selected" : ""}`}
+                    aria-label={e}
+                    aria-pressed={emoji === e}
                     onClick={() => setEmoji(e)}
                   >
                     {e}
                   </button>
-                ) : (
-                  <span key={e} className="emblem-locked" title="Requires Crownzy Pro">
-                    {e}<span className="emblem-lock-icon">🔒</span>
-                  </span>
-                )
-              ))}
+                ))}
+                {PRO_EMOJIS.map((e) =>
+                  isPro ? (
+                    <button
+                      key={e}
+                      type="button"
+                      className={`cz-emblem-btn${emoji === e ? " selected" : ""}`}
+                      aria-label={e}
+                      aria-pressed={emoji === e}
+                      onClick={() => setEmoji(e)}
+                    >
+                      {e}
+                    </button>
+                  ) : (
+                    <span key={e} className="cz-emblem-locked" title="Requires Crownzy Pro" aria-label={`${e} — Pro only`}>
+                      {e}<span aria-hidden="true">🔒</span>
+                    </span>
+                  )
+                )}
+              </div>
             </div>
-          </div>
 
-          {view === "join" && (
-            <div>
-              <label className="text-muted" style={{ display: "block", marginBottom: 6 }}>Room code</label>
-              <input
-                placeholder="XXXXX"
-                value={code}
-                onChange={(e) => setCode(e.target.value.toUpperCase())}
-                maxLength={5}
-                style={{ textTransform: "uppercase", letterSpacing: "0.1em" }}
-                onKeyDown={(e) => e.key === "Enter" && join()}
-              />
+            {view === "join" && (
+              <label className="cz-label">
+                Room code
+                <input
+                  placeholder="e.g. ABCD1"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.toUpperCase())}
+                  maxLength={5}
+                  style={{ textTransform: "uppercase", letterSpacing: "0.1em" }}
+                  onKeyDown={(e) => e.key === "Enter" && join()}
+                />
+              </label>
+            )}
+
+            {errorMsg && (
+              <p className="cz-modal-error" role="alert">{errorMsg}</p>
+            )}
+
+            <div className="cz-modal-footer">
+              <button className="cz-btn-ghost" onClick={closeView}>Cancel</button>
+              <button
+                className="cz-btn-primary"
+                onClick={view === "create" ? create : join}
+                disabled={!name.trim() || (view === "join" && !code.trim())}
+              >
+                {view === "create" ? "Create" : "Join"}
+              </button>
             </div>
-          )}
-
-          <div className="flex-row">
-            <button className="btn btn-ghost" onClick={() => { setView("home"); setErrorMsg(null); }}>Back</button>
-            <div className="spacer" />
-            <button className="btn btn-primary" onClick={view === "create" ? create : join}>
-              {view === "create" ? "Create" : "Join"}
-            </button>
           </div>
         </div>
       )}
 
-      <AdBanner slot={AD_SLOTS.HOME_BOTTOM} style={{ marginTop: 16, marginBottom: 8 }} />
+      {/* ── Game Modes ───────────────────────────────────────── */}
+      <section className="cz-modes-section" aria-label="Game modes">
+        <div className="cz-section-inner">
+          <h2 className="cz-section-title">Choose Your Battle</h2>
+          <div className="cz-modes-grid">
+            <div className="cz-mode-card">
+              <div className="cz-mode-icon" aria-hidden="true">⚔️</div>
+              <h3>Classic</h3>
+              <p>Four crises. Debate, vote, and spend secret influence. Guardians hold the line; Agents tear it down.</p>
+              <span className="cz-mode-badge cz-badge-free">Free</span>
+            </div>
+            <div className={`cz-mode-card${!isPro ? " cz-mode-locked" : ""}`}>
+              <div className="cz-mode-icon" aria-hidden="true">📜</div>
+              <h3>Secrets of the Archive {!isPro && <span className="cz-lock-icon" aria-label="Pro only">🔒</span>}</h3>
+              <p>Special roles awaken. The Archivist hoards power; the Whisperer undermines for free. Trust unravels faster.</p>
+              <span className="cz-mode-badge cz-badge-pro">👑 Pro</span>
+            </div>
+            <div className={`cz-mode-card${!isPro ? " cz-mode-locked" : ""}`}>
+              <div className="cz-mode-icon" aria-hidden="true">🌑</div>
+              <h3>Shadow Court {!isPro && <span className="cz-lock-icon" aria-label="Pro only">🔒</span>}</h3>
+              <p>An extra Agent joins the shadows. Guardians are outnumbered before they know it. Trust no one.</p>
+              <span className="cz-mode-badge cz-badge-pro">👑 Pro</span>
+            </div>
+          </div>
 
-      {/* Social + Merch footer */}
-      <div className="home-footer">
-        <div className="home-social">
-          <a
-            href="https://discord.gg/crownzy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link social-link--discord"
-            aria-label="Discord"
-          >
-            <DiscordIcon />
-            <span>Discord</span>
-          </a>
-          <a
-            href="https://x.com/crownzy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link social-link--x"
-            aria-label="X / Twitter"
-          >
-            <XIcon />
-            <span>X</span>
-          </a>
-          <a
-            href="https://instagram.com/crownzy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link social-link--instagram"
-            aria-label="Instagram"
-          >
-            <InstagramIcon />
-            <span>Instagram</span>
-          </a>
+          {!isPro && (
+            <div className="cz-pro-cta">
+              <div className="cz-pro-cta-text">
+                <p className="cz-pro-cta-title">Unlock Crownzy Pro</p>
+                <p className="cz-pro-cta-desc">
+                  All modes, exclusive Crown Emblems, and more. $5.99/mo.
+                </p>
+              </div>
+              <SubscribeButton className="cz-btn-gold" />
+            </div>
+          )}
         </div>
+      </section>
 
-        <a
-          href="https://crownzy.myshopify.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="merch-btn"
-        >
-          <ShopIcon />
-          <span>Official Merch</span>
-        </a>
+      {/* ── How to Play (3-step) ─────────────────────────────── */}
+      <section className="cz-steps-section" aria-label="How to play">
+        <div className="cz-section-inner">
+          <h2 className="cz-section-title">How It Works</h2>
+          <div className="cz-steps-grid">
+            <div className="cz-step">
+              <div className="cz-step-num" aria-hidden="true">01</div>
+              <h3>Debate the Crisis</h3>
+              <p>Read the crisis facing Aurelia. Argue for Policy A or B — make promises, forge alliances, cast suspicion.</p>
+            </div>
+            <div className="cz-step">
+              <div className="cz-step-num" aria-hidden="true">02</div>
+              <h3>Vote &amp; Spend Influence</h3>
+              <p>Cast your public vote, then secretly choose how to spend your influence tokens. Support, surge, reserve, or undermine.</p>
+            </div>
+            <div className="cz-step">
+              <div className="cz-step-num" aria-hidden="true">03</div>
+              <h3>Accuse the Agent</h3>
+              <p>After four chapters, the Final Council convenes. Point fingers, weigh evidence, and name the traitor.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <p className="home-footer-copy">© 2026 Crownzy · A game of political intrigue</p>
-        <p className="home-footer-legal">
-          <button className="footer-link" onClick={() => setShowPrivacy(true)}>Privacy Policy</button>
-          {" · "}
-          <button className="footer-link" onClick={() => setShowTerms(true)}>Terms of Service</button>
-        </p>
-      </div>
+      <AdBanner slot={AD_SLOTS.HOME_BOTTOM} style={{ margin: "0 auto 16px", maxWidth: 740, width: "100%" }} />
 
-      {showHow && <HowToPlayModal onClose={() => setShowHow(false)} />}
+      {/* ── Footer ───────────────────────────────────────────── */}
+      <footer className="cz-footer">
+        <div className="cz-section-inner cz-footer-inner">
+          <div className="cz-footer-social">
+            <a href="https://discord.gg/crownzy" target="_blank" rel="noopener noreferrer"
+              className="cz-social-link cz-social-discord" aria-label="Discord">
+              <DiscordIcon /><span>Discord</span>
+            </a>
+            <a href="https://x.com/crownzy" target="_blank" rel="noopener noreferrer"
+              className="cz-social-link cz-social-x" aria-label="X / Twitter">
+              <XIcon /><span>X</span>
+            </a>
+            <a href="https://instagram.com/crownzy" target="_blank" rel="noopener noreferrer"
+              className="cz-social-link cz-social-ig" aria-label="Instagram">
+              <InstagramIcon /><span>Instagram</span>
+            </a>
+          </div>
+
+          <a href="https://crownzy.myshopify.com" target="_blank" rel="noopener noreferrer" className="cz-merch-link">
+            <ShopIcon /><span>Official Merch</span>
+          </a>
+
+          <p className="cz-footer-copy">© 2026 Crownzy · A game of political intrigue</p>
+          <p className="cz-footer-legal">
+            <button className="cz-footer-btn" onClick={() => setShowPrivacy(true)}>Privacy Policy</button>
+            {" · "}
+            <button className="cz-footer-btn" onClick={() => setShowTerms(true)}>Terms of Service</button>
+          </p>
+        </div>
+      </footer>
+
+      {showHow     && <HowToPlayModal onClose={() => setShowHow(false)} />}
       {showPrivacy && <PrivacyModal onClose={() => setShowPrivacy(false)} />}
-      {showTerms && <TermsModal onClose={() => setShowTerms(false)} />}
+      {showTerms   && <TermsModal onClose={() => setShowTerms(false)} />}
     </div>
   );
 }
