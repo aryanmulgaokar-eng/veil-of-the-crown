@@ -1594,7 +1594,7 @@ input, textarea, select {
 
 .cz-hero-desc {
   font-size: 1.0rem;
-  color: var(--text-muted);
+  color: #b8c8b8;
   line-height: 1.65;
   max-width: 400px;
   margin: 0;
@@ -1897,7 +1897,7 @@ input, textarea, select {
 .cz-mode-card.cz-mode-locked { opacity: 0.6; }
 .cz-mode-card.cz-mode-locked:hover { transform: none; border-color: var(--border); }
 
-.cz-mode-icon { font-size: 28px; line-height: 1; }
+.cz-mode-icon { display: flex; align-items: center; min-height: 36px; }
 
 .cz-mode-card h3 {
   font-family: 'Playfair Display', Georgia, serif;
@@ -1912,6 +1912,7 @@ input, textarea, select {
   line-height: 1.6;
   flex: 1;
   margin: 0;
+  color: #c8c0a8;
 }
 
 .cz-lock-icon { font-size: 12px; }
@@ -2109,12 +2110,32 @@ input, textarea, select {
 }
 
 .cz-mote { animation: cz-mote-drift linear infinite; }
-.cz-mote-1 { animation-duration: 14s; animation-delay: 0s; }
-.cz-mote-2 { animation-duration: 18s; animation-delay: 3.5s; }
-.cz-mote-3 { animation-duration: 12s; animation-delay: 6s; }
-.cz-mote-4 { animation-duration: 17s; animation-delay: 9s; }
-.cz-mote-5 { animation-duration: 15s; animation-delay: 2s; }
-.cz-mote-6 { animation-duration: 20s; animation-delay: 11s; }
+.cz-mote-1  { animation-duration: 14s; animation-delay: 0s; }
+.cz-mote-2  { animation-duration: 18s; animation-delay: 3.5s; }
+.cz-mote-3  { animation-duration: 12s; animation-delay: 6s; }
+.cz-mote-4  { animation-duration: 17s; animation-delay: 9s; }
+.cz-mote-5  { animation-duration: 15s; animation-delay: 2s; }
+.cz-mote-6  { animation-duration: 20s; animation-delay: 11s; }
+.cz-mote-7  { animation-duration: 8s;  animation-delay: 0.5s; }
+.cz-mote-8  { animation-duration: 11s; animation-delay: 2.5s; }
+.cz-mote-9  { animation-duration: 9s;  animation-delay: 4s; }
+.cz-mote-10 { animation-duration: 13s; animation-delay: 7s; }
+.cz-mote-11 { animation-duration: 16s; animation-delay: 1s; }
+.cz-mote-12 { animation-duration: 19s; animation-delay: 8.5s; }
+
+/* ── Banner sway animation ────────────────────────────────────── */
+@keyframes cz-banner-sway {
+  0%, 100% { transform: rotate(0deg); }
+  30%       { transform: rotate(0.8deg) skewX(0.3deg); }
+  65%       { transform: rotate(-0.5deg) skewX(-0.2deg); }
+}
+.cz-banner-left {
+  animation: cz-banner-sway 7s ease-in-out infinite;
+}
+.cz-banner-right {
+  animation: cz-banner-sway 8.5s ease-in-out infinite reverse;
+  animation-delay: 1.2s;
+}
 
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 1024px) {
@@ -2159,6 +2180,8 @@ input, textarea, select {
   .cz-flame-right,
   .cz-crown-gleam,
   .cz-mote,
+  .cz-banner-left,
+  .cz-banner-right,
   .cz-mode-card,
   .cz-modal-box { animation: none !important; transition: none !important; }
   .cz-btn-primary:hover,

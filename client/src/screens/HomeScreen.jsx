@@ -113,80 +113,116 @@ function CourtArt() {
           <stop offset="70%" stopColor="#132e29"/>
           <stop offset="100%" stopColor="#102B2B"/>
         </radialGradient>
-        <radialGradient id="cz-torch-l" cx="20%" cy="42%" r="50%">
-          <stop offset="0%" stopColor="#c9843a" stopOpacity="0.28"/>
+        {/* Warmer, stronger torch glow */}
+        <radialGradient id="cz-torch-l" cx="18%" cy="40%" r="52%">
+          <stop offset="0%" stopColor="#e08030" stopOpacity="0.44"/>
+          <stop offset="40%" stopColor="#c97830" stopOpacity="0.22"/>
           <stop offset="100%" stopColor="#c9843a" stopOpacity="0"/>
         </radialGradient>
-        <radialGradient id="cz-torch-r" cx="80%" cy="42%" r="50%">
-          <stop offset="0%" stopColor="#c9843a" stopOpacity="0.28"/>
+        <radialGradient id="cz-torch-r" cx="82%" cy="40%" r="52%">
+          <stop offset="0%" stopColor="#e08030" stopOpacity="0.44"/>
+          <stop offset="40%" stopColor="#c97830" stopOpacity="0.22"/>
           <stop offset="100%" stopColor="#c9843a" stopOpacity="0"/>
         </radialGradient>
         <radialGradient id="cz-crown-aura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#EAC46A" stopOpacity="0.5"/>
+          <stop offset="0%" stopColor="#EAC46A" stopOpacity="0.65"/>
+          <stop offset="60%" stopColor="#EAC46A" stopOpacity="0.2"/>
           <stop offset="100%" stopColor="#EAC46A" stopOpacity="0"/>
         </radialGradient>
-        <radialGradient id="cz-vignette" cx="50%" cy="50%" r="65%">
+        {/* Vignette that bleeds into page background */}
+        <radialGradient id="cz-vignette" cx="50%" cy="50%" r="62%">
           <stop offset="0%" stopColor="transparent"/>
-          <stop offset="100%" stopColor="#102B2B" stopOpacity="0.55"/>
+          <stop offset="75%" stopColor="#102B2B" stopOpacity="0.5"/>
+          <stop offset="100%" stopColor="#0d1f1c" stopOpacity="0.92"/>
         </radialGradient>
+        {/* Atmospheric haze — mid-ground depth layer */}
+        <linearGradient id="cz-haze" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1E4D43" stopOpacity="0"/>
+          <stop offset="40%" stopColor="#1E4D43" stopOpacity="0.1"/>
+          <stop offset="100%" stopColor="#132e29" stopOpacity="0.3"/>
+        </linearGradient>
         <filter id="cz-glow-sm">
           <feGaussianBlur stdDeviation="3" result="b"/>
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
         <filter id="cz-glow-lg">
-          <feGaussianBlur stdDeviation="10"/>
+          <feGaussianBlur stdDeviation="12"/>
+        </filter>
+        <filter id="cz-glow-xl">
+          <feGaussianBlur stdDeviation="20"/>
         </filter>
         <filter id="cz-flame-blur">
           <feGaussianBlur stdDeviation="1.5"/>
+        </filter>
+        <filter id="cz-ember-glow">
+          <feGaussianBlur stdDeviation="1.2"/>
         </filter>
       </defs>
 
       {/* Chamber background */}
       <rect width="400" height="520" fill="url(#cz-chamber)"/>
 
-      {/* Torch warm light */}
+      {/* Torch warm light — wider, warmer */}
       <rect width="400" height="520" fill="url(#cz-torch-l)"/>
       <rect width="400" height="520" fill="url(#cz-torch-r)"/>
+
+      {/* Light cones from torch positions */}
+      <path d="M73 220 L20 400 L130 400 Z" fill="#c9843a" opacity="0.04"/>
+      <path d="M327 220 L270 400 L380 400 Z" fill="#c9843a" opacity="0.04"/>
 
       {/* Arch / vault ceiling */}
       <path d="M0 0 L0 100 Q200 -10 400 100 L400 0 Z" fill="#0d2520"/>
       <path d="M20 100 Q200 15 380 100" stroke="#2a4a42" strokeWidth="1.5" fill="none"/>
       <path d="M50 110 Q200 30 350 110" stroke="#1E4D43" strokeWidth="0.8" fill="none"/>
+      {/* Ceiling cross-rib detail */}
+      <path d="M200 0 Q200 50 200 100" stroke="#1a3832" strokeWidth="1" fill="none" opacity="0.6"/>
 
-      {/* Left pillar */}
+      {/* Left pillar — added depth highlight */}
       <rect x="22" y="90" width="34" height="430" fill="#152e28" stroke="#234038" strokeWidth="1"/>
       <rect x="14" y="90" width="10" height="430" fill="#102B2B"/>
       <rect x="56" y="90" width="8" height="430" fill="#1E4D43" opacity="0.3"/>
+      {/* Torch-lit pillar edge highlight */}
+      <rect x="56" y="90" width="3" height="280" fill="#c9843a" opacity="0.08"/>
       {/* Pillar capital */}
       <ellipse cx="39" cy="90" rx="26" ry="9" fill="#2a4a42"/>
       <ellipse cx="39" cy="90" rx="22" ry="6" fill="#1E4D43"/>
 
-      {/* Right pillar */}
+      {/* Right pillar — added depth highlight */}
       <rect x="344" y="90" width="34" height="430" fill="#152e28" stroke="#234038" strokeWidth="1"/>
       <rect x="376" y="90" width="10" height="430" fill="#102B2B"/>
       <rect x="336" y="90" width="8" height="430" fill="#1E4D43" opacity="0.3"/>
+      {/* Torch-lit pillar edge highlight */}
+      <rect x="337" y="90" width="3" height="280" fill="#c9843a" opacity="0.08"/>
       {/* Pillar capital */}
       <ellipse cx="361" cy="90" rx="26" ry="9" fill="#2a4a42"/>
       <ellipse cx="361" cy="90" rx="22" ry="6" fill="#1E4D43"/>
 
-      {/* Left banner */}
-      <path d="M62 95 L62 230 L72 220 L82 230 L82 95 Z" fill="#1E4D43"/>
-      <path d="M62 95 L82 95" stroke="#2a5a4a" strokeWidth="2"/>
-      <line x1="66" y1="118" x2="78" y2="118" stroke="#2a6050" strokeWidth="0.8"/>
-      <line x1="66" y1="140" x2="78" y2="140" stroke="#2a6050" strokeWidth="0.8"/>
-      <line x1="66" y1="162" x2="78" y2="162" stroke="#2a6050" strokeWidth="0.8"/>
-      <line x1="66" y1="184" x2="78" y2="184" stroke="#2a6050" strokeWidth="0.8"/>
-      {/* Banner emblem */}
-      <path d="M68 150 L72 143 L76 150 L80 143" stroke="#EAC46A" strokeWidth="0.8" fill="none" opacity="0.5"/>
+      {/* Left banner — swaying via CSS */}
+      <g className="cz-banner-left" style={{ transformOrigin: '72px 95px' }}>
+        <path d="M62 95 L62 232 L72 221 L82 232 L82 95 Z" fill="#1E4D43"/>
+        <path d="M62 95 L82 95" stroke="#2a5a4a" strokeWidth="2"/>
+        <line x1="66" y1="118" x2="78" y2="118" stroke="#2a6050" strokeWidth="0.8"/>
+        <line x1="66" y1="140" x2="78" y2="140" stroke="#2a6050" strokeWidth="0.8"/>
+        <line x1="66" y1="162" x2="78" y2="162" stroke="#2a6050" strokeWidth="0.8"/>
+        <line x1="66" y1="184" x2="78" y2="184" stroke="#2a6050" strokeWidth="0.8"/>
+        {/* Crown emblem on banner — brighter */}
+        <path d="M66 150 L72 141 L78 150 L82 141" stroke="#EAC46A" strokeWidth="1" fill="none" opacity="0.75"/>
+        {/* Torch-lit left edge of banner */}
+        <rect x="62" y="95" width="3" height="137" fill="#c9843a" opacity="0.1"/>
+      </g>
 
-      {/* Right banner */}
-      <path d="M318 95 L318 230 L328 220 L338 230 L338 95 Z" fill="#1E4D43"/>
-      <path d="M318 95 L338 95" stroke="#2a5a4a" strokeWidth="2"/>
-      <line x1="322" y1="118" x2="334" y2="118" stroke="#2a6050" strokeWidth="0.8"/>
-      <line x1="322" y1="140" x2="334" y2="140" stroke="#2a6050" strokeWidth="0.8"/>
-      <line x1="322" y1="162" x2="334" y2="162" stroke="#2a6050" strokeWidth="0.8"/>
-      <line x1="322" y1="184" x2="334" y2="184" stroke="#2a6050" strokeWidth="0.8"/>
-      <path d="M322 150 L326 143 L330 150 L334 143" stroke="#EAC46A" strokeWidth="0.8" fill="none" opacity="0.5"/>
+      {/* Right banner — swaying via CSS (delayed) */}
+      <g className="cz-banner-right" style={{ transformOrigin: '328px 95px' }}>
+        <path d="M318 95 L318 232 L328 221 L338 232 L338 95 Z" fill="#1E4D43"/>
+        <path d="M318 95 L338 95" stroke="#2a5a4a" strokeWidth="2"/>
+        <line x1="322" y1="118" x2="334" y2="118" stroke="#2a6050" strokeWidth="0.8"/>
+        <line x1="322" y1="140" x2="334" y2="140" stroke="#2a6050" strokeWidth="0.8"/>
+        <line x1="322" y1="162" x2="334" y2="162" stroke="#2a6050" strokeWidth="0.8"/>
+        <line x1="322" y1="184" x2="334" y2="184" stroke="#2a6050" strokeWidth="0.8"/>
+        <path d="M320 150 L326 141 L332 150 L336 141" stroke="#EAC46A" strokeWidth="1" fill="none" opacity="0.75"/>
+        {/* Torch-lit right edge of banner */}
+        <rect x="335" y="95" width="3" height="137" fill="#c9843a" opacity="0.1"/>
+      </g>
 
       {/* Stone floor */}
       <path d="M0 430 L400 430 L440 520 L-40 520 Z" fill="#0c2018"/>
@@ -198,6 +234,9 @@ function CourtArt() {
       <line x1="0" y1="455" x2="400" y2="455" stroke="#132820" strokeWidth="0.8"/>
       <line x1="0" y1="480" x2="400" y2="480" stroke="#132820" strokeWidth="0.8"/>
       <line x1="0" y1="505" x2="400" y2="505" stroke="#132820" strokeWidth="0.8"/>
+      {/* Floor torch reflection pools */}
+      <ellipse cx="73" cy="470" rx="40" ry="10" fill="#c9843a" opacity="0.05"/>
+      <ellipse cx="327" cy="470" rx="40" ry="10" fill="#c9843a" opacity="0.05"/>
 
       {/* Dais / throne platform — 3 steps */}
       <rect x="90" y="395" width="220" height="38" rx="2" fill="#132d28" stroke="#234038" strokeWidth="1"/>
@@ -208,11 +247,8 @@ function CourtArt() {
       <rect x="130" y="332" width="140" height="4" rx="1" fill="#8a6830" opacity="0.4"/>
 
       {/* Throne silhouette */}
-      {/* Throne base */}
       <rect x="162" y="250" width="76" height="84" rx="3" fill="#0e2420"/>
-      {/* Throne back tall */}
       <path d="M162 250 L162 160 Q200 148 238 160 L238 250 Z" fill="#0d1e1a"/>
-      {/* Throne back top ornament */}
       <path d="M172 165 Q200 150 228 165 Q220 155 200 148 Q180 155 172 165 Z" fill="#122820"/>
       {/* Three crown finials on throne back */}
       <circle cx="185" cy="158" r="6" fill="#152a24" stroke="#234038" strokeWidth="1"/>
@@ -226,49 +262,46 @@ function CourtArt() {
       <rect x="231" y="265" width="14" height="30" rx="3" fill="#0e2420"/>
       {/* Throne seat cushion */}
       <rect x="163" y="295" width="74" height="20" rx="4" fill="#1E4D43" opacity="0.6"/>
+      {/* Throne torchlight catchlight */}
+      <path d="M162 160 L162 220" stroke="#c9843a" strokeWidth="1.5" opacity="0.1" strokeLinecap="round"/>
+      <path d="M238 160 L238 220" stroke="#c9843a" strokeWidth="1.5" opacity="0.1" strokeLinecap="round"/>
 
-      {/* Crown glow aura */}
-      <circle cx="200" cy="145" r="68" fill="url(#cz-crown-aura)" filter="url(#cz-glow-lg)"/>
+      {/* Crown glow aura — enhanced */}
+      <circle cx="200" cy="145" r="90" fill="url(#cz-crown-aura)" filter="url(#cz-glow-xl)"/>
 
       {/* Crown */}
       <g transform="translate(165, 100)" filter="url(#cz-glow-sm)">
-        {/* Crown body */}
         <path d="M0 55 L0 24 L13 40 L35 2 L57 40 L70 24 L70 55 Z" fill="#EAC46A"/>
-        {/* Shading inner */}
         <path d="M0 55 L0 36 L13 48 L35 18 L57 48 L70 36 L70 55 Z" fill="#c9a040" opacity="0.4"/>
-        {/* Base band */}
         <rect x="0" y="52" width="70" height="10" rx="3" fill="#b08830"/>
         <rect x="0" y="52" width="70" height="4" rx="2" fill="#EAC46A" opacity="0.5"/>
-        {/* Center gem — Intrigue red */}
+        {/* Center gem */}
         <circle cx="35" cy="20" r="6" fill="#9B4C48" stroke="#c9a040" strokeWidth="1"/>
         <circle cx="35" cy="20" r="3" fill="#c06060" opacity="0.8"/>
-        {/* Side gems — Parchment */}
+        {/* Side gems */}
         <circle cx="8" cy="38" r="3.5" fill="#FAECCC" stroke="#c9a040" strokeWidth="0.8"/>
         <circle cx="62" cy="38" r="3.5" fill="#FAECCC" stroke="#c9a040" strokeWidth="0.8"/>
         {/* Crown shine highlights */}
-        <path d="M14 22 L20 15" stroke="rgba(255,255,255,0.7)" strokeWidth="1.5" strokeLinecap="round"/>
+        <path d="M14 22 L20 15" stroke="rgba(255,255,255,0.75)" strokeWidth="1.5" strokeLinecap="round"/>
         <path d="M50 22 L56 15" stroke="rgba(255,255,255,0.4)" strokeWidth="1" strokeLinecap="round"/>
-        {/* Gleam flash (animated via CSS) */}
         <ellipse cx="35" cy="30" rx="30" ry="10" fill="white" opacity="0" className="cz-crown-gleam"/>
       </g>
 
-      {/* Left councillor — cloaked figure */}
+      {/* Left councillor */}
       <g transform="translate(44, 285)">
-        {/* Hood / head */}
         <ellipse cx="30" cy="52" rx="18" ry="22" fill="#0d1e1a"/>
         <path d="M12 48 Q30 30 48 48" fill="#102B2B"/>
         <path d="M14 55 Q30 42 46 55" stroke="#182e28" strokeWidth="1" fill="none"/>
-        {/* Cloak body */}
         <path d="M12 70 Q0 90 0 130 L60 130 Q60 90 48 70 Q38 64 30 65 Q22 64 12 70 Z" fill="#0d1e1a"/>
-        {/* Cloak fold lines */}
         <path d="M20 80 Q28 100 24 130" stroke="#122820" strokeWidth="1" fill="none"/>
         <path d="M40 80 Q32 100 36 130" stroke="#122820" strokeWidth="1" fill="none"/>
-        {/* Glint of an eye */}
+        {/* Torch-lit left edge */}
+        <path d="M12 70 Q6 90 4 130" stroke="#c9843a" strokeWidth="1" opacity="0.12" fill="none"/>
         <ellipse cx="25" cy="55" rx="3" ry="2" fill="#122820"/>
-        <circle cx="25" cy="55" r="1" fill="#EAC46A" opacity="0.3"/>
+        <circle cx="25" cy="55" r="1" fill="#EAC46A" opacity="0.4"/>
       </g>
 
-      {/* Right councillor — slightly different pose */}
+      {/* Right councillor */}
       <g transform="translate(296, 278)">
         <ellipse cx="30" cy="58" rx="18" ry="24" fill="#0d1e1a"/>
         <path d="M12 54 Q30 34 48 54" fill="#102B2B"/>
@@ -276,42 +309,107 @@ function CourtArt() {
         <path d="M12 76 Q0 96 2 136 L58 136 Q60 96 48 76 Q38 70 30 71 Q22 70 12 76 Z" fill="#0d1e1a"/>
         <path d="M20 86 Q28 108 24 136" stroke="#122820" strokeWidth="1" fill="none"/>
         <path d="M40 86 Q33 108 37 136" stroke="#122820" strokeWidth="1" fill="none"/>
-        {/* Councillor holds a dagger suggestion */}
+        {/* Torch-lit right edge */}
+        <path d="M48 76 Q54 96 56 136" stroke="#c9843a" strokeWidth="1" opacity="0.12" fill="none"/>
         <path d="M42 100 L48 118" stroke="#2a4a42" strokeWidth="2" strokeLinecap="round"/>
         <ellipse cx="34" cy="62" rx="3" ry="2" fill="#122820"/>
-        <circle cx="34" cy="62" r="1" fill="#EAC46A" opacity="0.3"/>
+        <circle cx="34" cy="62" r="1" fill="#EAC46A" opacity="0.4"/>
       </g>
 
       {/* Left torch bracket */}
       <rect x="68" y="230" width="10" height="44" rx="2" fill="#8a6830"/>
       <rect x="60" y="224" width="26" height="12" rx="3" fill="#8a6830"/>
-      {/* Left torch base glow */}
-      <circle cx="73" cy="216" r="16" fill="#c9843a" opacity="0.15" filter="url(#cz-flame-blur)"/>
-      {/* Left torch flame layers */}
+      <circle cx="73" cy="216" r="22" fill="#c9843a" opacity="0.18" filter="url(#cz-flame-blur)"/>
       <ellipse cx="73" cy="210" rx="9" ry="16" fill="#c9843a" opacity="0.9" className="cz-flame-left"/>
       <ellipse cx="73" cy="206" rx="5" ry="11" fill="#EAC46A" opacity="0.85" className="cz-flame-left"/>
-      <ellipse cx="73" cy="204" rx="2.5" ry="6" fill="#FAECCC" opacity="0.6" className="cz-flame-left"/>
+      <ellipse cx="73" cy="204" rx="2.5" ry="6" fill="#FAECCC" opacity="0.65" className="cz-flame-left"/>
 
       {/* Right torch bracket */}
       <rect x="322" y="230" width="10" height="44" rx="2" fill="#8a6830"/>
       <rect x="314" y="224" width="26" height="12" rx="3" fill="#8a6830"/>
-      {/* Right torch base glow */}
-      <circle cx="327" cy="216" r="16" fill="#c9843a" opacity="0.15" filter="url(#cz-flame-blur)"/>
-      {/* Right torch flame layers */}
+      <circle cx="327" cy="216" r="22" fill="#c9843a" opacity="0.18" filter="url(#cz-flame-blur)"/>
       <ellipse cx="327" cy="210" rx="9" ry="16" fill="#c9843a" opacity="0.9" className="cz-flame-right"/>
       <ellipse cx="327" cy="206" rx="5" ry="11" fill="#EAC46A" opacity="0.85" className="cz-flame-right"/>
-      <ellipse cx="327" cy="204" rx="2.5" ry="6" fill="#FAECCC" opacity="0.6" className="cz-flame-right"/>
+      <ellipse cx="327" cy="204" rx="2.5" ry="6" fill="#FAECCC" opacity="0.65" className="cz-flame-right"/>
 
-      {/* Floating motes */}
+      {/* Atmospheric mid-ground haze */}
+      <rect width="400" height="520" fill="url(#cz-haze)"/>
+
+      {/* Ember / dust particles — more and varied */}
       <circle cx="110" cy="310" r="1.5" fill="#EAC46A" opacity="0.5" className="cz-mote cz-mote-1"/>
       <circle cx="88" cy="260" r="1" fill="#EAC46A" opacity="0.4" className="cz-mote cz-mote-2"/>
       <circle cx="310" cy="295" r="1.5" fill="#EAC46A" opacity="0.5" className="cz-mote cz-mote-3"/>
       <circle cx="330" cy="250" r="1" fill="#EAC46A" opacity="0.3" className="cz-mote cz-mote-4"/>
       <circle cx="195" cy="380" r="1" fill="#EAC46A" opacity="0.3" className="cz-mote cz-mote-5"/>
       <circle cx="210" cy="300" r="1.5" fill="#EAC46A" opacity="0.4" className="cz-mote cz-mote-6"/>
+      {/* Additional embers near torches */}
+      <circle cx="95" cy="195" r="1.2" fill="#ff9040" opacity="0.6" className="cz-mote cz-mote-7" filter="url(#cz-ember-glow)"/>
+      <circle cx="80" cy="175" r="0.9" fill="#ffb060" opacity="0.5" className="cz-mote cz-mote-8"/>
+      <circle cx="315" cy="188" r="1.2" fill="#ff9040" opacity="0.6" className="cz-mote cz-mote-9" filter="url(#cz-ember-glow)"/>
+      <circle cx="345" cy="172" r="0.9" fill="#ffb060" opacity="0.5" className="cz-mote cz-mote-10"/>
+      <circle cx="156" cy="230" r="1" fill="#EAC46A" opacity="0.25" className="cz-mote cz-mote-11"/>
+      <circle cx="244" cy="215" r="1" fill="#EAC46A" opacity="0.2" className="cz-mote cz-mote-12"/>
 
-      {/* Vignette overlay */}
+      {/* Vignette overlay — blends scene into page bg */}
       <rect width="400" height="520" fill="url(#cz-vignette)"/>
+    </svg>
+  );
+}
+
+/* ── Heraldic mode icons ───────────────────────────────────────── */
+function ClassicCrestIcon() {
+  return (
+    <svg width="36" height="40" viewBox="0 0 36 40" fill="none" aria-hidden="true">
+      {/* Shield */}
+      <path d="M4 4 L32 4 L32 24 Q32 36 18 40 Q4 36 4 24 Z" fill="#1E4D43" stroke="#2a6050" strokeWidth="1.5"/>
+      <path d="M7 7 L29 7 L29 24 Q29 34 18 37 Q7 34 7 24 Z" fill="#132e29"/>
+      {/* Crossed swords */}
+      <line x1="10" y1="10" x2="26" y2="30" stroke="#EAC46A" strokeWidth="2" strokeLinecap="round"/>
+      <line x1="26" y1="10" x2="10" y2="30" stroke="#EAC46A" strokeWidth="2" strokeLinecap="round"/>
+      {/* Sword hilts */}
+      <line x1="8" y1="10" x2="12" y2="10" stroke="#EAC46A" strokeWidth="2" strokeLinecap="round"/>
+      <line x1="24" y1="10" x2="28" y2="10" stroke="#EAC46A" strokeWidth="2" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
+function ArchiveScrollIcon() {
+  return (
+    <svg width="34" height="40" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+      {/* Scroll body */}
+      <rect x="6" y="6" width="22" height="28" rx="2" fill="#c9a84c" opacity="0.15" stroke="#8a6830" strokeWidth="1.5"/>
+      <rect x="8" y="8" width="18" height="24" rx="1" fill="#FAECCC" opacity="0.08"/>
+      {/* Scroll rollers top/bottom */}
+      <rect x="2" y="4" width="30" height="6" rx="3" fill="#8a6830" stroke="#c9a040" strokeWidth="1"/>
+      <rect x="2" y="30" width="30" height="6" rx="3" fill="#8a6830" stroke="#c9a040" strokeWidth="1"/>
+      {/* Writing lines */}
+      <line x1="10" y1="14" x2="24" y2="14" stroke="#c9a040" strokeWidth="1" opacity="0.6"/>
+      <line x1="10" y1="19" x2="24" y2="19" stroke="#c9a040" strokeWidth="1" opacity="0.4"/>
+      <line x1="10" y1="24" x2="20" y2="24" stroke="#c9a040" strokeWidth="1" opacity="0.4"/>
+      {/* Wax seal */}
+      <circle cx="17" cy="21" r="5" fill="#9B4C48" stroke="#c9a040" strokeWidth="1"/>
+      <path d="M15 20 L17 17 L19 20 L22 20 L20 22 L21 25 L17 23 L13 25 L14 22 L12 20 Z" fill="#c06060" opacity="0.7"/>
+    </svg>
+  );
+}
+
+function ShadowMaskIcon() {
+  return (
+    <svg width="40" height="32" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+      {/* Mask base */}
+      <path d="M4 8 Q4 2 20 2 Q36 2 36 8 L38 18 Q38 28 20 30 Q2 28 2 18 Z" fill="#0d1e1a" stroke="#2a4a42" strokeWidth="1.5"/>
+      {/* Eye cutouts */}
+      <ellipse cx="12" cy="14" rx="6" ry="4" fill="#132e29" stroke="#2a6050" strokeWidth="1"/>
+      <ellipse cx="28" cy="14" rx="6" ry="4" fill="#132e29" stroke="#2a6050" strokeWidth="1"/>
+      {/* Inner eye glow */}
+      <ellipse cx="12" cy="14" rx="3" ry="2" fill="#EAC46A" opacity="0.15"/>
+      <ellipse cx="28" cy="14" rx="3" ry="2" fill="#EAC46A" opacity="0.15"/>
+      {/* Mask ornament top */}
+      <path d="M14 4 Q20 0 26 4" stroke="#c9a040" strokeWidth="1.5" fill="none" opacity="0.7"/>
+      {/* Mask hint of a smile */}
+      <path d="M14 24 Q20 28 26 24" stroke="#2a6050" strokeWidth="1" fill="none"/>
+      {/* Mystery shimmer */}
+      <circle cx="20" cy="8" r="2" fill="#EAC46A" opacity="0.2"/>
     </svg>
   );
 }
@@ -507,19 +605,19 @@ export default function HomeScreen() {
           <h2 className="cz-section-title">Choose Your Battle</h2>
           <div className="cz-modes-grid">
             <div className="cz-mode-card">
-              <div className="cz-mode-icon" aria-hidden="true">⚔️</div>
+              <div className="cz-mode-icon"><ClassicCrestIcon /></div>
               <h3>Classic</h3>
               <p>Four crises. Debate, vote, and spend secret influence. Guardians hold the line; Agents tear it down.</p>
               <span className="cz-mode-badge cz-badge-free">Free</span>
             </div>
             <div className={`cz-mode-card${!isPro ? " cz-mode-locked" : ""}`}>
-              <div className="cz-mode-icon" aria-hidden="true">📜</div>
+              <div className="cz-mode-icon"><ArchiveScrollIcon /></div>
               <h3>Secrets of the Archive {!isPro && <span className="cz-lock-icon" aria-label="Pro only">🔒</span>}</h3>
               <p>Special roles awaken. The Archivist hoards power; the Whisperer undermines for free. Trust unravels faster.</p>
               <span className="cz-mode-badge cz-badge-pro">👑 Pro</span>
             </div>
             <div className={`cz-mode-card${!isPro ? " cz-mode-locked" : ""}`}>
-              <div className="cz-mode-icon" aria-hidden="true">🌑</div>
+              <div className="cz-mode-icon"><ShadowMaskIcon /></div>
               <h3>Shadow Court {!isPro && <span className="cz-lock-icon" aria-label="Pro only">🔒</span>}</h3>
               <p>An extra Agent joins the shadows. Guardians are outnumbered before they know it. Trust no one.</p>
               <span className="cz-mode-badge cz-badge-pro">👑 Pro</span>
